@@ -25,6 +25,9 @@ https://github.com/u3933/Live2DLikeChat
 python -m http.server 3000
 ```
 
-## ライセンス
+## ライセンス・利用条件
 
-[MIT License](./LICENSE)
+- **ランタイムエンジン (`vendor/`)・デモUI (`index.html`, `css/`, `js/`, `data/`)・オリジナルサンプルモデル (`assets/avatars/mina/bundle.js`)**:  
+  [MIT License](./LICENSE)（[mina-chat-demo](https://u3933.github.io/mina-chat-demo/) に準拠）
+- **デモ用キャラクター素材 (`assets/avatars/mina2/bundle.js`)**:  
+  **All Rights Reserved**（本デモサイト上での鑑賞・動作確認目的のみ。素材単体での再配布・転載・二次利用はご遠慮ください）

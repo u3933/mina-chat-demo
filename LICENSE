@@ -1,6 +1,6 @@
 MIT License
 
-Copyright (c) 2026 Live2DLikeChat Contributors
+Copyright (c) 2026 u3933 / Live2DLikeChat Contributors
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -19,3 +19,16 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+---
+
+ライセンス適用範囲（Exceptions / Non-MIT Assets）
+
+- 上記 MIT License の対象:
+  - ランタイムエンジン (`vendor/`)
+  - デモUI・会話スクリプト・データ (`index.html`, `css/`, `js/`, `data/`)
+  - オリジナルサンプルモデル (`assets/avatars/mina/bundle.js`)
+
+- All Rights Reserved（MIT License の対象外）:
+  - デモ用キャラクター素材 (`assets/avatars/mina2/bundle.js`)
+  - 本デモサイト（https://u3933.github.io/mina-chat-demo/）上での鑑賞・動作確認目的のみに利用を許可します。素材単体での再配布・転載・二次利用はご遠慮ください。
