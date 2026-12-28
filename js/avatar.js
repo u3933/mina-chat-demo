@@ -50,6 +50,7 @@ export class DemoAvatarController {
     this._currentSource = null;
     this._analyser = null;
     this._audioCache = new Map(); // replyId -> AudioBuffer (プリロード・再利用)
+    this._audioInflight = new Map(); // replyId -> Promise<AudioBuffer | null>
     this._fetchAbort = null;
 
     // 進行中アニメーション管理（連続送信時の即時中断用）
@@ -367,9 +368,9 @@ export class DemoAvatarController {
         } catch { /* ignore */ }
       }
 
-      // 文字送り速度を音声の長さに合わせる (§7)
-      const totalMs = Math.max(400, audioBuf.duration * 1000);
-      const stepMs = Math.max(18, Math.floor(totalMs / Math.max(1, chars.length)));
+      // 文字送りは音声の実際の話し終わりに合わせ、間延びしないテンポ（上限42ms/文字）に調整
+      const totalMs = Math.max(250, audioBuf.duration * 680);
+      const stepMs = Math.min(42, Math.max(16, Math.floor(totalMs / Math.max(1, chars.length))));
 
       let audioEnded = false;
       let textEnded = false;
@@ -425,7 +426,7 @@ export class DemoAvatarController {
       }, 50);
     }
 
-    const stepMs = 46;
+    const stepMs = 26;
     this._runTypewriter(chars, stepMs, mySeq, onTextUpdate, () => {
       if (mySeq !== this._playbackSeq) return;
       clearInterval(this._lipTimer);
@@ -454,7 +455,7 @@ export class DemoAvatarController {
       onComplete();
       return;
     }
-    this._typeTimer = setTimeout(step, Math.min(stepMs, 30));
+    step();
   }
 
   _applyAfterExpression(reply, seq) {
@@ -469,29 +470,36 @@ export class DemoAvatarController {
     if (this._audioCache.has(replyId)) {
       return this._audioCache.get(replyId);
     }
+    if (this._audioInflight.has(replyId)) {
+      return this._audioInflight.get(replyId);
+    }
     this.unlockAudio();
     if (!this.audioCtx) return null;
 
     const ctrl = new AbortController();
-    this._fetchAbort = ctrl;
     const timer = setTimeout(() => ctrl.abort(), timeoutMs);
 
-    try {
-      const res = await fetch(`./voice/${encodeURIComponent(replyId)}.mp3`, {
-        signal: ctrl.signal,
-        cache: 'force-cache',
-      });
-      if (!res.ok) return null;
-      const arr = await res.arrayBuffer();
-      const buf = await this.audioCtx.decodeAudioData(arr.slice(0));
-      this._audioCache.set(replyId, buf);
-      return buf;
-    } catch {
-      return null;
-    } finally {
-      clearTimeout(timer);
-      if (this._fetchAbort === ctrl) this._fetchAbort = null;
-    }
+    const task = (async () => {
+      try {
+        const res = await fetch(`./voice/${encodeURIComponent(replyId)}.mp3`, {
+          signal: ctrl.signal,
+          cache: 'force-cache',
+        });
+        if (!res.ok) return null;
+        const arr = await res.arrayBuffer();
+        const buf = await this.audioCtx.decodeAudioData(arr.slice(0));
+        this._audioCache.set(replyId, buf);
+        return buf;
+      } catch {
+        return null;
+      } finally {
+        clearTimeout(timer);
+        this._audioInflight.delete(replyId);
+      }
+    })();
+
+    this._audioInflight.set(replyId, task);
+    return task;
   }
 
   /**

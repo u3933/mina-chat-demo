@@ -183,8 +183,8 @@ class MinaDemoApp {
     // §7.1: 送信と同時にうなずくか首をかしげる
     this.avatar.onUserSend();
 
-    // §7.2: 0.6〜1.4秒待つ（文が長いほど長く）。その間は「…」を表示
-    const waitMs = Math.min(1400, Math.max(600, 600 + clipped.length * 16));
+    // 短い間（0.26〜0.55秒）だけ「…」を表示しつつ、音声ONなら裏で先読みする
+    const waitMs = Math.min(550, Math.max(260, 260 + clipped.length * 8));
     const thinkingRow = this._appendThinkingBubble();
     this._thinkingRow = thinkingRow;
 
@@ -192,6 +192,10 @@ class MinaDemoApp {
       intents: this.intents,
       replies: this.replies,
     });
+
+    if (reply && reply.voice && this.avatar.voiceEnabled) {
+      this.avatar.preloadVoice(reply.id);
+    }
 
     this._waitTimer = setTimeout(() => {
       if (myTurn !== this._turnSeq) return;
