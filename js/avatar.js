@@ -338,76 +338,15 @@ export class DemoAvatarController {
 
     const fullText = String(reply.text || '');
     const chars = Array.from(fullText);
+    const stepMs = 26;
 
-    // 音声ONかつ voice:true なら ./voice/<id>.mp3 を1.5秒タイムアウトで読み込み試行
-    let audioBuf = null;
-    if (this.voiceEnabled && reply.voice && reply.id) {
-      audioBuf = await this._fetchAudioBuffer(reply.id, VOICE_TIMEOUT_MS);
-      if (mySeq !== this._playbackSeq) return; // 待機中に次の送信が来た
-    }
+    const wantVoice = Boolean(this.voiceEnabled && reply.voice && reply.id);
+    let audioEnded = !wantVoice;
+    let textEnded = false;
+    let audioPlaying = false;
 
-    // 音声再生ありルート
-    if (audioBuf && this.voiceEnabled && this.audioCtx) {
-      this.unlockAudio();
-      const source = this.audioCtx.createBufferSource();
-      source.buffer = audioBuf;
-
-      const analyser = this.audioCtx.createAnalyser();
-      analyser.fftSize = 256;
-      source.connect(analyser);
-      analyser.connect(this.audioCtx.destination);
-
-      this._currentSource = source;
-      this._analyser = analyser;
-
-      if (this.mode === 'live' && this.stage) {
-        try {
-          this.stage.setMouthShape?.(this.actorId, null);
-          this.stage.connectAnalyser?.(this.actorId, analyser, { gain: 7.0 });
-          this.stage.setSpeaking?.(this.actorId, true);
-        } catch { /* ignore */ }
-      }
-
-      // 文字送りは音声の実際の話し終わりに合わせ、間延びしないテンポ（上限42ms/文字）に調整
-      const totalMs = Math.max(250, audioBuf.duration * 680);
-      const stepMs = Math.min(42, Math.max(16, Math.floor(totalMs / Math.max(1, chars.length))));
-
-      let audioEnded = false;
-      let textEnded = false;
-      const finishIfBoth = () => {
-        if (mySeq !== this._playbackSeq) return;
-        if (audioEnded && textEnded) {
-          this._closeMouthCleanly();
-          this._applyAfterExpression(reply, mySeq);
-          this.resetIdleTimer();
-          onFinish();
-        }
-      };
-
-      source.onended = () => {
-        if (mySeq !== this._playbackSeq) return;
-        if (this._currentSource === source) this._currentSource = null;
-        this._closeMouthCleanly();
-        audioEnded = true;
-        finishIfBoth();
-      };
-
-      try {
-        source.start(0);
-      } catch {
-        audioEnded = true;
-      }
-
-      this._runTypewriter(chars, stepMs, mySeq, onTextUpdate, () => {
-        textEnded = true;
-        finishIfBoth();
-      });
-      return;
-    }
-
-    // 音声なしルート（音声OFF / voice:false / 読込失敗）
-    // §7: 必ず connectAnalyser(id, null) で解析を外してから setMouth 更新
-    if (this.mode === 'live' && this.stage) {
+    const startFallbackLipSync = () => {
+      if (this.mode !== 'live' || !this.stage || this._lipTimer) return;
       try {
         this.stage.connectAnalyser?.(this.actorId, null);
         this.stage.setMouthShape?.(this.actorId, null);
@@ -424,17 +363,95 @@ export class DemoAvatarController {
           this.stage?.setMouth?.(this.actorId, openVal);
         } catch { /* ignore */ }
       }, 50);
+    };
+
+    const stopFallbackLipSync = () => {
+      if (this._lipTimer) {
+        clearInterval(this._lipTimer);
+        this._lipTimer = null;
+      }
+    };
+
+    const finishIfBoth = () => {
+      if (mySeq !== this._playbackSeq) return;
+      if (audioEnded && textEnded) {
+        stopFallbackLipSync();
+        this._closeMouthCleanly();
+        this._applyAfterExpression(reply, mySeq);
+        this.resetIdleTimer();
+        onFinish();
+      }
+    };
+
+    const startAudioPlayback = (audioBuf) => {
+      if (mySeq !== this._playbackSeq) return;
+      if (!audioBuf || !this.voiceEnabled || !this.audioCtx) {
+        audioEnded = true;
+        finishIfBoth();
+        return;
+      }
+      stopFallbackLipSync();
+      this.unlockAudio();
+      const source = this.audioCtx.createBufferSource();
+      source.buffer = audioBuf;
+
+      const analyser = this.audioCtx.createAnalyser();
+      analyser.fftSize = 256;
+      source.connect(analyser);
+      analyser.connect(this.audioCtx.destination);
+
+      this._currentSource = source;
+      this._analyser = analyser;
+      audioPlaying = true;
+
+      if (this.mode === 'live' && this.stage) {
+        try {
+          this.stage.setMouthShape?.(this.actorId, null);
+          this.stage.connectAnalyser?.(this.actorId, analyser, { gain: 7.0 });
+          this.stage.setSpeaking?.(this.actorId, true);
+        } catch { /* ignore */ }
+      }
+
+      source.onended = () => {
+        if (mySeq !== this._playbackSeq) return;
+        if (this._currentSource === source) this._currentSource = null;
+        audioPlaying = false;
+        this._closeMouthCleanly();
+        audioEnded = true;
+        finishIfBoth();
+      };
+
+      try {
+        source.start(0);
+      } catch {
+        audioPlaying = false;
+        audioEnded = true;
+        finishIfBoth();
+      }
+    };
+
+    // 文字表示は音声の読み込み完了を待たず、無音時と同じテンポで即時開始する
+    if (wantVoice) {
+      if (this._audioCache.has(reply.id)) {
+        startAudioPlayback(this._audioCache.get(reply.id));
+      } else {
+        startFallbackLipSync();
+        this._fetchAudioBuffer(reply.id, VOICE_TIMEOUT_MS).then((buf) => {
+          startAudioPlayback(buf);
+        });
+      }
+    } else {
+      startFallbackLipSync();
     }
 
-    const stepMs = 26;
     this._runTypewriter(chars, stepMs, mySeq, onTextUpdate, () => {
       if (mySeq !== this._playbackSeq) return;
-      clearInterval(this._lipTimer);
-      this._lipTimer = null;
-      this._closeMouthCleanly();
-      this._applyAfterExpression(reply, mySeq);
-      this.resetIdleTimer();
-      onFinish();
+      textEnded = true;
+      if (!audioPlaying) {
+        stopFallbackLipSync();
+        this._closeMouthCleanly();
+      }
+      finishIfBoth();
     });
   }
 
