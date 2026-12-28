@@ -5,8 +5,8 @@
 
 import { normalize, classify, extractName, extractTopic } from './core.js';
 
-const YES_PATTERNS = ['うん', 'はい', 'そう', '好き', 'すき', 'いいよ', 'おいしかった', '大満足', '楽しかった', 'おもしろかった', '最高', 'おすすめ', 'アリ', 'あり', '賛成', 'ゆっくり', '食べたよ', 'まだ眠い', '見たよ', '行きたい', '気になる', '盛り上がった', 'またやりたい', 'ずっと欲しかった', '過ごしやすい', '気が紛れ'];
-const NO_PATTERNS = ['ううん', 'いいえ', 'いや', '別に', 'べつに', '嫌い', 'きらい', 'だめ', 'ダメ', 'まだ', 'あんまり', 'あまり', '苦手', 'ナシ', 'なし', '微妙', 'まあまあ', 'ふつう', 'しない', '静かに', 'もう行く'];
+const YES_PATTERNS = ['うん', 'はい', 'そう', '好き', 'すき', 'いいよ', 'おいしかった', '大満足', '楽しかった', 'おもしろかった', '最高', 'おすすめ', 'アリ', 'あり', '賛成', 'ゆっくり', 'のんびりする', '食べたよ', 'まだ眠い', '見たよ', '行きたい', '気になる', '盛り上がった', 'またやりたい', 'ずっと欲しかった', '過ごしやすい', '気が紛れ'];
+const NO_PATTERNS = ['ううん', 'いいえ', 'いや', '別に', 'べつに', '嫌い', 'きらい', 'だめ', 'ダメ', 'まだ', 'あんまり', 'あまり', '苦手', 'ナシ', 'なし', '微妙', 'まあまあ', 'ふつう', 'しない', '静かに', 'もう行く', 'もう少しだけ', 'すっきり起きた', '今はいいかな'];
 
 export const DEFAULT_CHOICES = ['こんにちは', '何ができるの？', 'かわいいね', 'ポーズして'];
 
@@ -40,13 +40,22 @@ export function formatCurrentTime(date = new Date()) {
 function detectYesNo(text) {
   const norm = normalize(text);
   if (!norm) return null;
-  // 否定を先にチェック（「好きじゃない」「あんまり好きじゃない」等の誤認防止）
+  // 完全一致を最優先（「まだ眠い」が「まだ」に吸われるのを防ぐ）
   for (const w of NO_PATTERNS) {
-    if (norm === normalize(w) || norm.startsWith(normalize(w))) return 'no';
+    if (norm === normalize(w)) return 'no';
   }
   for (const w of YES_PATTERNS) {
-    if (norm === normalize(w) || norm.startsWith(normalize(w))) return 'yes';
+    if (norm === normalize(w)) return 'yes';
   }
+  // 先頭一致（否定を先にチェックして「好きじゃない」「あんまり〜」等の誤認防止）
+  for (const w of NO_PATTERNS) {
+    if (norm.startsWith(normalize(w))) return 'no';
+  }
+  for (const w of YES_PATTERNS) {
+    if (norm.startsWith(normalize(w))) return 'yes';
+  }
+  // 話題（「昨日ラーメン食べたよ」等）を含む場合は yes/no 誤認を防ぎ通常判定へ戻す
+  if (extractTopic(text)) return null;
   for (const w of NO_PATTERNS) {
     if (norm.includes(normalize(w))) return 'no';
   }
