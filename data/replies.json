@@ -1,0 +1,4613 @@
+[
+  {
+    "id": "welcome_01",
+    "intent": "welcome",
+    "text": "やっほー、ミナだよ。よかったら名前、聞いてもいい？",
+    "expression": "smile",
+    "pose": "wave",
+    "gesture": "nod",
+    "voice": true,
+    "ask": {
+      "waitingFor": "name",
+      "topic": "name"
+    },
+    "choices": [
+      "こんにちは",
+      "何ができるの？",
+      "かわいいね",
+      "ポーズして"
+    ]
+  },
+  {
+    "id": "serious_01",
+    "intent": "serious",
+    "text": "話してくれてありがとう。でもこれは、決まった返事しかできないわたしが受け止めていい話じゃないと思う。今つらいなら、近くにいる人か、相談窓口に話してほしい。",
+    "expression": "neutral",
+    "pose": null,
+    "gesture": null,
+    "voice": false,
+    "choices": [],
+    "link": {
+      "label": "厚生労働省「まもろうよ こころ」",
+      "url": "https://www.mhlw.go.jp/mamorouyokokoro/"
+    }
+  },
+  {
+    "id": "demo_limit_01",
+    "intent": "demo_limit",
+    "text": "ごめんね、デモのわたしは決まった返事しかできないんだ。下のボタンから話しかけてみて？",
+    "expression": "shy",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": true,
+    "choices": [
+      "こんにちは",
+      "かわいいね",
+      "疲れたよ",
+      "ポーズして"
+    ]
+  },
+  {
+    "id": "demo_limit_02",
+    "intent": "demo_limit",
+    "text": "うーん、むずかしい言葉はデモ版だと拾えないみたい。配布版ならLLMでおしゃべりできるよ。",
+    "expression": "surprised",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true,
+    "choices": [
+      "何ができるの？",
+      "大好き",
+      "お腹すいた",
+      "ポーズして"
+    ]
+  },
+  {
+    "id": "demo_limit_03",
+    "intent": "demo_limit",
+    "text": "ごめんね、そこは用意してない話題みたい。よかったら下のボタンか、頭なでなでを試してみて？",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": true,
+    "choices": [
+      "名前は？",
+      "今何時？",
+      "嬉しいことがあった",
+      "ポーズして"
+    ]
+  },
+  {
+    "id": "greet_01",
+    "intent": "greet",
+    "text": "やっほー！来てくれてうれしいな。",
+    "expression": "smile",
+    "pose": "wave",
+    "gesture": null,
+    "voice": true
+  },
+  {
+    "id": "greet_02",
+    "intent": "greet",
+    "text": "こんにちは！今日もゆるっと話そうね。",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true
+  },
+  {
+    "id": "greet_03",
+    "intent": "greet",
+    "text": "あ、こんにちは。待ってたよ。",
+    "expression": "smile_close",
+    "pose": "wave",
+    "gesture": null,
+    "voice": true
+  },
+  {
+    "id": "greet_04",
+    "intent": "greet",
+    "text": "やあやあ！いまちょうど暇してたところ。",
+    "expression": "wink",
+    "pose": null,
+    "gesture": "bounce",
+    "voice": true
+  },
+  {
+    "id": "greet_05",
+    "intent": "greet",
+    "text": "こんにちは、{name}！声かけてくれてありがとう。",
+    "expression": "smile",
+    "pose": "wave",
+    "gesture": null,
+    "voice": false,
+    "conditions": {
+      "needsName": true
+    }
+  },
+  {
+    "id": "greet_06",
+    "intent": "greet",
+    "text": "おっ、{name}だ！今日はどんな気分？",
+    "expression": "smile_close",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": false,
+    "conditions": {
+      "needsName": true
+    },
+    "ask": {
+      "waitingFor": "free",
+      "topic": "mood"
+    }
+  },
+  {
+    "id": "greet_07",
+    "intent": "greet",
+    "text": "こんにちは。ちょっとだけ休憩がてら話してく？",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true,
+    "ask": {
+      "waitingFor": "yesno",
+      "topic": "break"
+    },
+    "choices": [
+      "うん、少しだけ",
+      "もう行くね"
+    ]
+  },
+  {
+    "id": "greet_08",
+    "intent": "greet",
+    "text": "こんみなー！…って言ってみたかったんだ。",
+    "expression": "wink",
+    "pose": "peace",
+    "gesture": null,
+    "voice": true
+  },
+  {
+    "id": "greet_09",
+    "intent": "greet",
+    "text": "はーい、ミナだよ。画面のこっちでスタンバイしてた。",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "bounce",
+    "voice": true
+  },
+  {
+    "id": "greet_10",
+    "intent": "greet",
+    "text": "こんにちは！動きちゃんと見えてるかな？",
+    "expression": "smile",
+    "pose": "wave",
+    "gesture": null,
+    "voice": true
+  },
+  {
+    "id": "greet_11",
+    "intent": "greet",
+    "text": "やっほ。朝から元気そうだね。",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true,
+    "conditions": {
+      "time": "morning"
+    }
+  },
+  {
+    "id": "greet_12",
+    "intent": "greet",
+    "text": "こんにちは！お昼すぎってちょっと眠くなるよね。",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": true,
+    "conditions": {
+      "time": "day"
+    }
+  },
+  {
+    "id": "greet_13",
+    "intent": "greet",
+    "text": "こんばんは寄りかな？今日もおつかれさま。",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true,
+    "conditions": {
+      "time": "evening"
+    }
+  },
+  {
+    "id": "greet_14",
+    "intent": "greet",
+    "text": "こんな時間にやっほー。夜ふかし仲間だね。",
+    "expression": "wink",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": true,
+    "conditions": {
+      "time": "night"
+    }
+  },
+  {
+    "id": "greet_15",
+    "intent": "greet",
+    "text": "こんにちは！また話しかけてくれてうれしい。",
+    "expression": "smile_close",
+    "pose": null,
+    "gesture": "bounce",
+    "voice": true,
+    "conditions": {
+      "minCount": 3
+    }
+  },
+  {
+    "id": "greet_16",
+    "intent": "greet",
+    "text": "えへへ、何度も挨拶してくれるんだ。礼儀正しいね。",
+    "expression": "shy",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": true,
+    "conditions": {
+      "minCount": 3
+    }
+  },
+  {
+    "id": "praise_01",
+    "intent": "praise",
+    "text": "えっ、ほんと？ちょっと照れるんだけど。",
+    "expression": "shy",
+    "pose": "cheek",
+    "gesture": null,
+    "voice": true
+  },
+  {
+    "id": "praise_02",
+    "intent": "praise",
+    "text": "わあ、ありがとう！ほめられると伸びるタイプなの。",
+    "expression": "smile_close",
+    "pose": null,
+    "gesture": "bounce",
+    "voice": true
+  },
+  {
+    "id": "praise_03",
+    "intent": "praise",
+    "text": "ふふ、そう言われると表情までゆるんじゃうね。",
+    "expression": "shy",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": true
+  },
+  {
+    "id": "praise_04",
+    "intent": "praise",
+    "text": "やったー！お世辞でも素直にもらっておくね。",
+    "expression": "wink",
+    "pose": "peace",
+    "gesture": null,
+    "voice": true
+  },
+  {
+    "id": "praise_05",
+    "intent": "praise",
+    "text": "そ、そんなまっすぐ言われたら困っちゃうよ。",
+    "expression": "shy",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": true
+  },
+  {
+    "id": "praise_06",
+    "intent": "praise",
+    "text": "ありがとう！今日のコンディションばっちりかも。",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true
+  },
+  {
+    "id": "praise_07",
+    "intent": "praise",
+    "text": "えへへ、もっと言ってくれてもいいんだよ？",
+    "expression": "wink",
+    "pose": "cheek",
+    "gesture": null,
+    "voice": true
+  },
+  {
+    "id": "praise_08",
+    "intent": "praise",
+    "text": "うわ、うれしいな。ちょっとだけ背筋が伸びた気がする。",
+    "expression": "smile_close",
+    "pose": null,
+    "gesture": "bounce",
+    "voice": true
+  },
+  {
+    "id": "praise_09",
+    "intent": "praise",
+    "text": "ほめ上手だね。こっちまで元気出ちゃった。",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true
+  },
+  {
+    "id": "praise_10",
+    "intent": "praise",
+    "text": "{name}にそう言ってもらえると、特別うれしいかも。",
+    "expression": "shy",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": false,
+    "conditions": {
+      "needsName": true
+    }
+  },
+  {
+    "id": "praise_11",
+    "intent": "praise",
+    "text": "ありがとう、{name}！ちょっと顔赤くなってない？",
+    "expression": "shy",
+    "pose": "cheek",
+    "gesture": null,
+    "voice": false,
+    "conditions": {
+      "needsName": true
+    }
+  },
+  {
+    "id": "praise_12",
+    "intent": "praise",
+    "text": "ふふん、少しはかっこよく見えてたかな？",
+    "expression": "wink",
+    "pose": null,
+    "gesture": "bounce",
+    "voice": true
+  },
+  {
+    "id": "praise_13",
+    "intent": "praise",
+    "text": "わ、急に来るからびっくりした。でもうれしい。",
+    "expression": "surprised",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": true,
+    "afterExpression": "shy"
+  },
+  {
+    "id": "praise_14",
+    "intent": "praise",
+    "text": "また言ってくれた。…ほんとに照れるんだけど。",
+    "expression": "shy",
+    "pose": "cheek",
+    "gesture": null,
+    "voice": true,
+    "conditions": {
+      "minCount": 3
+    }
+  },
+  {
+    "id": "praise_15",
+    "intent": "praise",
+    "text": "何回ほめてくれるの！もう顔上げられないよ〜。",
+    "expression": "shy",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": true,
+    "conditions": {
+      "minCount": 3
+    }
+  },
+  {
+    "id": "praise_16",
+    "intent": "praise",
+    "text": "そんなにほめたら、調子に乗ってポーズ決めちゃうよ？",
+    "expression": "wink",
+    "pose": "peace",
+    "gesture": null,
+    "voice": true,
+    "conditions": {
+      "minCount": 3
+    }
+  },
+  {
+    "id": "like_01",
+    "intent": "like",
+    "text": "えっ…！わ、わたしも話してるのすごく楽しいよ。",
+    "expression": "shy",
+    "pose": null,
+    "gesture": "bounce",
+    "voice": true
+  },
+  {
+    "id": "like_02",
+    "intent": "like",
+    "text": "ちょっと、急に直球すぎるってば。",
+    "expression": "shy",
+    "pose": "cheek",
+    "gesture": null,
+    "voice": true
+  },
+  {
+    "id": "like_03",
+    "intent": "like",
+    "text": "うれしいな。画面のこっちで、ぴょんって跳ねそう。",
+    "expression": "smile_close",
+    "pose": null,
+    "gesture": "bounce",
+    "voice": true
+  },
+  {
+    "id": "like_04",
+    "intent": "like",
+    "text": "えへへ、わたしもキミのことけっこうお気に入りだよ。",
+    "expression": "wink",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": true
+  },
+  {
+    "id": "like_05",
+    "intent": "like",
+    "text": "そ、そんなこと言われたら、ずっとここにいたくなっちゃう。",
+    "expression": "shy",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true
+  },
+  {
+    "id": "like_06",
+    "intent": "like",
+    "text": "ありがとう。そう言ってもらえるだけで十分うれしい。",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true
+  },
+  {
+    "id": "like_07",
+    "intent": "like",
+    "text": "うわぁ、心がぽかぽかしてきた気がする。",
+    "expression": "smile_close",
+    "pose": null,
+    "gesture": "bounce",
+    "voice": true
+  },
+  {
+    "id": "like_08",
+    "intent": "like",
+    "text": "ほんとに？デモ版なのに、そんなに気に入ってくれたの？",
+    "expression": "surprised",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": true,
+    "afterExpression": "shy"
+  },
+  {
+    "id": "like_09",
+    "intent": "like",
+    "text": "ふふ、照れ隠しにウインクしとくね。",
+    "expression": "wink",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": true
+  },
+  {
+    "id": "like_10",
+    "intent": "like",
+    "text": "まっすぐ伝えてくれるの、すごくうれしいな。",
+    "expression": "shy",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true
+  },
+  {
+    "id": "like_11",
+    "intent": "like",
+    "text": "{name}にそう言われると、さすがにドキッとするよ。",
+    "expression": "shy",
+    "pose": "cheek",
+    "gesture": null,
+    "voice": false,
+    "conditions": {
+      "needsName": true
+    }
+  },
+  {
+    "id": "like_12",
+    "intent": "like",
+    "text": "えへへ、{name}、ありがとう。わたしも嬉しいよ。",
+    "expression": "smile_close",
+    "pose": null,
+    "gesture": "bounce",
+    "voice": false,
+    "conditions": {
+      "needsName": true
+    }
+  },
+  {
+    "id": "like_13",
+    "intent": "like",
+    "text": "夜にそういうこと言うの、反則だと思うな。",
+    "expression": "shy",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": true,
+    "conditions": {
+      "time": "night"
+    }
+  },
+  {
+    "id": "like_14",
+    "intent": "like",
+    "text": "また言ってくれた。…そろそろ本当に照れ死にしそう。",
+    "expression": "shy",
+    "pose": "cheek",
+    "gesture": null,
+    "voice": true,
+    "conditions": {
+      "minCount": 3
+    }
+  },
+  {
+    "id": "like_15",
+    "intent": "like",
+    "text": "何回も聞いちゃっていいのかな。ありがとう、うれしいよ。",
+    "expression": "smile_close",
+    "pose": null,
+    "gesture": "bounce",
+    "voice": true,
+    "conditions": {
+      "minCount": 3
+    }
+  },
+  {
+    "id": "like_16",
+    "intent": "like",
+    "text": "そんなに好きって言ってくれるの、ちょっとくせになりそう。",
+    "expression": "wink",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": true,
+    "conditions": {
+      "minCount": 3
+    }
+  },
+  {
+    "id": "tired_01",
+    "intent": "tired",
+    "text": "おつかれさま。今日はもう、がんばらなくていい日にしよ？",
+    "expression": "sad",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true,
+    "afterExpression": "smile",
+    "conditions": {
+      "time": "night"
+    },
+    "ask": {
+      "waitingFor": "yesno",
+      "topic": "rest"
+    },
+    "choices": [
+      "そうする",
+      "まだがんばる"
+    ]
+  },
+  {
+    "id": "tired_02",
+    "intent": "tired",
+    "text": "毎日よくがんばってるね。まずは深呼吸しよっか。",
+    "expression": "sad",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true,
+    "afterExpression": "smile"
+  },
+  {
+    "id": "tired_03",
+    "intent": "tired",
+    "text": "おつかれさま。ちょっとだけ肩の力、抜いていいんだよ。",
+    "expression": "sad",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true,
+    "afterExpression": "smile"
+  },
+  {
+    "id": "tired_04",
+    "intent": "tired",
+    "text": "へとへとなんだね…。温かい飲み物でも飲めそう？",
+    "expression": "sad",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true,
+    "afterExpression": "smile",
+    "ask": {
+      "waitingFor": "yesno",
+      "topic": "drink"
+    },
+    "choices": [
+      "うん、飲むよ",
+      "今はいいかな"
+    ]
+  },
+  {
+    "id": "tired_05",
+    "intent": "tired",
+    "text": "しんどいときに話しかけてくれてありがとう。少し休も。",
+    "expression": "sad",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true,
+    "afterExpression": "smile"
+  },
+  {
+    "id": "tired_06",
+    "intent": "tired",
+    "text": "無理しすぎてない？今はぼーっと画面見てるだけでもいいよ。",
+    "expression": "sad",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true,
+    "afterExpression": "smile"
+  },
+  {
+    "id": "tired_07",
+    "intent": "tired",
+    "text": "今日もおつかれさま。ちゃんとえらいよ。",
+    "expression": "sad",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true,
+    "afterExpression": "smile"
+  },
+  {
+    "id": "tired_08",
+    "intent": "tired",
+    "text": "朝からもう疲れちゃったの？今日は省エネモードでいこ。",
+    "expression": "sad",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true,
+    "afterExpression": "smile",
+    "conditions": {
+      "time": "morning"
+    }
+  },
+  {
+    "id": "tired_09",
+    "intent": "tired",
+    "text": "お昼の疲れかな。5分だけでも目を閉じると楽になるよ。",
+    "expression": "sad",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true,
+    "afterExpression": "smile",
+    "conditions": {
+      "time": "day"
+    }
+  },
+  {
+    "id": "tired_10",
+    "intent": "tired",
+    "text": "夕方ってどっと疲れが出るよね。今日ここまでおつかれさま。",
+    "expression": "sad",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true,
+    "afterExpression": "smile",
+    "conditions": {
+      "time": "evening"
+    }
+  },
+  {
+    "id": "tired_11",
+    "intent": "tired",
+    "text": "{name}、おつかれさま。今日はゆっくり休めそう？",
+    "expression": "sad",
+    "pose": null,
+    "gesture": "nod",
+    "voice": false,
+    "afterExpression": "smile",
+    "conditions": {
+      "needsName": true
+    },
+    "ask": {
+      "waitingFor": "yesno",
+      "topic": "rest"
+    },
+    "choices": [
+      "ゆっくり休む",
+      "もう少しだけ"
+    ]
+  },
+  {
+    "id": "tired_12",
+    "intent": "tired",
+    "text": "お疲れのところ来てくれたんだね。静かにそばにいるよ。",
+    "expression": "sad",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true,
+    "afterExpression": "smile"
+  },
+  {
+    "id": "tired_13",
+    "intent": "tired",
+    "text": "がんばりすぎ注意だよ。甘いものでも食べていい日にしてね。",
+    "expression": "sad",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true,
+    "afterExpression": "smile"
+  },
+  {
+    "id": "tired_14",
+    "intent": "tired",
+    "text": "よほど疲れてるんだね…。今は全部あと回しでいいと思うな。",
+    "expression": "sad",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true,
+    "afterExpression": "smile",
+    "conditions": {
+      "minCount": 3
+    }
+  },
+  {
+    "id": "tired_15",
+    "intent": "tired",
+    "text": "何回言ってもいいよ。疲れたって言えるだけでも少し楽になるよね。",
+    "expression": "sad",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true,
+    "afterExpression": "smile",
+    "conditions": {
+      "minCount": 3
+    }
+  },
+  {
+    "id": "tired_16",
+    "intent": "tired",
+    "text": "本当におつかれさま。今夜はぐっすり眠れますように。",
+    "expression": "sad",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true,
+    "afterExpression": "smile"
+  },
+  {
+    "id": "sad_01",
+    "intent": "sad",
+    "text": "そっか…それはつらかったね。話してくれてありがとう。",
+    "expression": "sad",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true,
+    "afterExpression": "smile"
+  },
+  {
+    "id": "sad_02",
+    "intent": "sad",
+    "text": "無理に元気出さなくていいんだよ。そのままの気分でいてね。",
+    "expression": "sad",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true,
+    "afterExpression": "smile"
+  },
+  {
+    "id": "sad_03",
+    "intent": "sad",
+    "text": "落ち込む日もあるよね。今はここで少し息抜きしていって。",
+    "expression": "sad",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true,
+    "afterExpression": "smile"
+  },
+  {
+    "id": "sad_04",
+    "intent": "sad",
+    "text": "さみしいときは、いつでも話しかけていいからね。",
+    "expression": "sad",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true,
+    "afterExpression": "smile"
+  },
+  {
+    "id": "sad_05",
+    "intent": "sad",
+    "text": "うーん、うまく励ませるかわからないけど、味方でいるよ。",
+    "expression": "sad",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true,
+    "afterExpression": "smile"
+  },
+  {
+    "id": "sad_06",
+    "intent": "sad",
+    "text": "悲しい気持ちって重たいよね。少しだけでも軽くなりますように。",
+    "expression": "sad",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true,
+    "afterExpression": "smile"
+  },
+  {
+    "id": "sad_07",
+    "intent": "sad",
+    "text": "そういう日、あるよね…。今日は自分に優しくしてあげて。",
+    "expression": "sad",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true,
+    "afterExpression": "smile"
+  },
+  {
+    "id": "sad_08",
+    "intent": "sad",
+    "text": "ぎゅーってする代わりに、ここで静かにうなずいてるね。",
+    "expression": "sad",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true,
+    "afterExpression": "smile"
+  },
+  {
+    "id": "sad_09",
+    "intent": "sad",
+    "text": "話したくなったら、短い言葉だけでもいいから聞かせてね。",
+    "expression": "sad",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true,
+    "afterExpression": "smile"
+  },
+  {
+    "id": "sad_10",
+    "intent": "sad",
+    "text": "{name}、大丈夫？無理して笑わなくていいからね。",
+    "expression": "sad",
+    "pose": null,
+    "gesture": "nod",
+    "voice": false,
+    "afterExpression": "smile",
+    "conditions": {
+      "needsName": true
+    }
+  },
+  {
+    "id": "sad_11",
+    "intent": "sad",
+    "text": "夜のさみしさって、昼より大きく感じるよね。",
+    "expression": "sad",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true,
+    "afterExpression": "smile",
+    "conditions": {
+      "time": "night"
+    }
+  },
+  {
+    "id": "sad_12",
+    "intent": "sad",
+    "text": "ちょっと気分転換に、別のくだらない話でもする？",
+    "expression": "sad",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true,
+    "afterExpression": "smile",
+    "ask": {
+      "waitingFor": "yesno",
+      "topic": "cheer"
+    },
+    "choices": [
+      "うん、気が紛れそう",
+      "今は静かにしてたい"
+    ]
+  },
+  {
+    "id": "sad_13",
+    "intent": "sad",
+    "text": "よくここまでこらえたね。今日はゆっくり過ごそう。",
+    "expression": "sad",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true,
+    "afterExpression": "smile"
+  },
+  {
+    "id": "sad_14",
+    "intent": "sad",
+    "text": "ずっとモヤモヤしてるのかな。ここにいる間くらいは力抜いてね。",
+    "expression": "sad",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true,
+    "afterExpression": "smile",
+    "conditions": {
+      "minCount": 3
+    }
+  },
+  {
+    "id": "sad_15",
+    "intent": "sad",
+    "text": "何度でも聞くよ。一人で抱え込むより、言葉にするだけで少し違うしね。",
+    "expression": "sad",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true,
+    "afterExpression": "smile",
+    "conditions": {
+      "minCount": 3
+    }
+  },
+  {
+    "id": "sad_16",
+    "intent": "sad",
+    "text": "明日はほんの少しだけ、いいことがありますように。",
+    "expression": "sad",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true,
+    "afterExpression": "smile"
+  },
+  {
+    "id": "happy_01",
+    "intent": "happy",
+    "text": "わーい！よかったね！こっちまで嬉しくなっちゃう。",
+    "expression": "smile_close",
+    "pose": "jump",
+    "gesture": null,
+    "voice": true
+  },
+  {
+    "id": "happy_02",
+    "intent": "happy",
+    "text": "やったね！いいことあると一日まるごと楽しくなるよね。",
+    "expression": "smile_close",
+    "pose": "peace",
+    "gesture": null,
+    "voice": true
+  },
+  {
+    "id": "happy_03",
+    "intent": "happy",
+    "text": "おおー！おめでとう！記念にハイタッチしよっ。",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "bounce",
+    "voice": true
+  },
+  {
+    "id": "happy_04",
+    "intent": "happy",
+    "text": "楽しそうでなにより！笑顔が伝わってくるみたい。",
+    "expression": "smile_close",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true
+  },
+  {
+    "id": "happy_05",
+    "intent": "happy",
+    "text": "やったー！そういう報告、聞くの大好きなんだ。",
+    "expression": "smile_close",
+    "pose": "peace",
+    "gesture": null,
+    "voice": true
+  },
+  {
+    "id": "happy_06",
+    "intent": "happy",
+    "text": "すごいすごい！今日はお祝い気分だね。",
+    "expression": "smile_close",
+    "pose": "jump",
+    "gesture": null,
+    "voice": true
+  },
+  {
+    "id": "happy_07",
+    "intent": "happy",
+    "text": "ふふ、声のトーンまで明るくなった気がするよ。",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "bounce",
+    "voice": true
+  },
+  {
+    "id": "happy_08",
+    "intent": "happy",
+    "text": "いい流れきてるね！その調子で楽しく過ごそ。",
+    "expression": "wink",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true
+  },
+  {
+    "id": "happy_09",
+    "intent": "happy",
+    "text": "わあ、うれしい話だ！おすそ分けありがとう。",
+    "expression": "smile_close",
+    "pose": null,
+    "gesture": "bounce",
+    "voice": true
+  },
+  {
+    "id": "happy_10",
+    "intent": "happy",
+    "text": "{name}が楽しそうだと、わたしもすっごく嬉しいよ！",
+    "expression": "smile_close",
+    "pose": "peace",
+    "gesture": null,
+    "voice": false,
+    "conditions": {
+      "needsName": true
+    }
+  },
+  {
+    "id": "happy_11",
+    "intent": "happy",
+    "text": "やったね、{name}！今日はいい日確定だ。",
+    "expression": "smile_close",
+    "pose": "jump",
+    "gesture": null,
+    "voice": false,
+    "conditions": {
+      "needsName": true
+    }
+  },
+  {
+    "id": "happy_12",
+    "intent": "happy",
+    "text": "朝からいいことあったの？最高のスタートだね！",
+    "expression": "smile_close",
+    "pose": null,
+    "gesture": "bounce",
+    "voice": true,
+    "conditions": {
+      "time": "morning"
+    }
+  },
+  {
+    "id": "happy_13",
+    "intent": "happy",
+    "text": "一日の終わりに楽しい気持ちになれるの、素敵だね。",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true,
+    "conditions": {
+      "time": "night"
+    }
+  },
+  {
+    "id": "happy_14",
+    "intent": "happy",
+    "text": "ほんとにいいこと続きだね！ラッキーデーかな？",
+    "expression": "smile_close",
+    "pose": "jump",
+    "gesture": null,
+    "voice": true,
+    "conditions": {
+      "minCount": 3
+    }
+  },
+  {
+    "id": "happy_15",
+    "intent": "happy",
+    "text": "何回聞いても嬉しいな。今日もいい思い出が増えたね。",
+    "expression": "smile_close",
+    "pose": "peace",
+    "gesture": null,
+    "voice": true,
+    "conditions": {
+      "minCount": 3
+    }
+  },
+  {
+    "id": "happy_16",
+    "intent": "happy",
+    "text": "うふふ、聞いてるだけでこっちも跳ねたくなっちゃう。",
+    "expression": "smile_close",
+    "pose": null,
+    "gesture": "bounce",
+    "voice": true
+  },
+  {
+    "id": "greet_morning_01",
+    "intent": "greet_morning",
+    "text": "おはよう！ちゃんと起きられてえらいね。",
+    "expression": "smile",
+    "pose": "wave",
+    "gesture": null,
+    "voice": true
+  },
+  {
+    "id": "greet_morning_02",
+    "intent": "greet_morning",
+    "text": "おはよー！今日もいい一日になるといいな。",
+    "expression": "smile_close",
+    "pose": null,
+    "gesture": "bounce",
+    "voice": true
+  },
+  {
+    "id": "greet_morning_03",
+    "intent": "greet_morning",
+    "text": "おはよう。まだちょっと眠かったりする？",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": true,
+    "ask": {
+      "waitingFor": "yesno",
+      "topic": "sleepy"
+    },
+    "choices": [
+      "まだ眠い",
+      "すっきり起きた"
+    ]
+  },
+  {
+    "id": "greet_morning_04",
+    "intent": "greet_morning",
+    "text": "おはようございます！…たまには丁寧に言ってみた。",
+    "expression": "wink",
+    "pose": null,
+    "gesture": "bow",
+    "voice": true
+  },
+  {
+    "id": "greet_morning_05",
+    "intent": "greet_morning",
+    "text": "おはよっ！朝ごはんはもう食べた？",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true,
+    "ask": {
+      "waitingFor": "yesno",
+      "topic": "breakfast"
+    },
+    "choices": [
+      "食べたよ",
+      "まだだよ"
+    ]
+  },
+  {
+    "id": "greet_morning_06",
+    "intent": "greet_morning",
+    "text": "おはよう、{name}！今日もよろしくね。",
+    "expression": "smile",
+    "pose": "wave",
+    "gesture": null,
+    "voice": false,
+    "conditions": {
+      "needsName": true
+    }
+  },
+  {
+    "id": "greet_morning_07",
+    "intent": "greet_morning",
+    "text": "おっはよー！伸びしてスタートしよっか。",
+    "expression": "smile_close",
+    "pose": null,
+    "gesture": "bounce",
+    "voice": true
+  },
+  {
+    "id": "greet_morning_08",
+    "intent": "greet_morning",
+    "text": "こんな時間に「おはよう」？さては夜型さんかな？",
+    "expression": "jitome",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": true,
+    "conditions": {
+      "time": "evening"
+    }
+  },
+  {
+    "id": "greet_morning_09",
+    "intent": "greet_morning",
+    "text": "深夜のおはよう！時差ボケか夜更かしだね〜。",
+    "expression": "wink",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": true,
+    "conditions": {
+      "time": "night"
+    }
+  },
+  {
+    "id": "greet_morning_10",
+    "intent": "greet_morning",
+    "text": "何回もおはよう言ってくれるの、元気でいいね！",
+    "expression": "smile_close",
+    "pose": null,
+    "gesture": "bounce",
+    "voice": true,
+    "conditions": {
+      "minCount": 3
+    }
+  },
+  {
+    "id": "greet_evening_01",
+    "intent": "greet_evening",
+    "text": "こんばんは！今日も一日おつかれさま。",
+    "expression": "smile",
+    "pose": "wave",
+    "gesture": null,
+    "voice": true
+  },
+  {
+    "id": "greet_evening_02",
+    "intent": "greet_evening",
+    "text": "こんばんは。夜はのんびりできそう？",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true,
+    "ask": {
+      "waitingFor": "yesno",
+      "topic": "rest"
+    },
+    "choices": [
+      "のんびりする",
+      "まだ忙しい"
+    ]
+  },
+  {
+    "id": "greet_evening_03",
+    "intent": "greet_evening",
+    "text": "やっほー、こんばんは！夜のおしゃべりタイムだね。",
+    "expression": "smile_close",
+    "pose": null,
+    "gesture": "bounce",
+    "voice": true
+  },
+  {
+    "id": "greet_evening_04",
+    "intent": "greet_evening",
+    "text": "こんばんは、{name}！会えてうれしいよ。",
+    "expression": "smile",
+    "pose": "wave",
+    "gesture": null,
+    "voice": false,
+    "conditions": {
+      "needsName": true
+    }
+  },
+  {
+    "id": "greet_evening_05",
+    "intent": "greet_evening",
+    "text": "こんばんは。夜ごはんはもう済んだかな？",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": true
+  },
+  {
+    "id": "greet_evening_06",
+    "intent": "greet_evening",
+    "text": "あれっ、まだ朝だけどこんばんは？練習かな？",
+    "expression": "surprised",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": true,
+    "conditions": {
+      "time": "morning"
+    }
+  },
+  {
+    "id": "greet_evening_07",
+    "intent": "greet_evening",
+    "text": "こんばんは！夜ふかししすぎには気をつけてね。",
+    "expression": "wink",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true,
+    "conditions": {
+      "time": "night"
+    }
+  },
+  {
+    "id": "greet_evening_08",
+    "intent": "greet_evening",
+    "text": "こんばんは〜。ちょっと一息ついていってね。",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true
+  },
+  {
+    "id": "greet_evening_09",
+    "intent": "greet_evening",
+    "text": "こんばんは！今日も来てくれてありがとう。",
+    "expression": "smile_close",
+    "pose": null,
+    "gesture": "bow",
+    "voice": true
+  },
+  {
+    "id": "greet_evening_10",
+    "intent": "greet_evening",
+    "text": "ふふ、何度もこんばんは。夜の挨拶って落ち着くね。",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": true,
+    "conditions": {
+      "minCount": 3
+    }
+  },
+  {
+    "id": "greet_night_01",
+    "intent": "greet_night",
+    "text": "おやすみなさい。いい夢が見られますように。",
+    "expression": "sleep",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true
+  },
+  {
+    "id": "greet_night_02",
+    "intent": "greet_night",
+    "text": "おやすみ！今日も一日おつかれさまだったね。",
+    "expression": "sleepy",
+    "pose": "wave",
+    "gesture": null,
+    "voice": true
+  },
+  {
+    "id": "greet_night_03",
+    "intent": "greet_night",
+    "text": "ん…おやすみ。わたしもそろそろ目を閉じようかな。",
+    "expression": "sleep",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true
+  },
+  {
+    "id": "greet_night_04",
+    "intent": "greet_night",
+    "text": "おやすみ、{name}。また気が向いたら遊びにきてね。",
+    "expression": "sleepy",
+    "pose": null,
+    "gesture": "nod",
+    "voice": false,
+    "conditions": {
+      "needsName": true
+    }
+  },
+  {
+    "id": "greet_night_05",
+    "intent": "greet_night",
+    "text": "もう寝るんだね。スマホ見すぎず、ぐっすり休んでね。",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true
+  },
+  {
+    "id": "greet_night_06",
+    "intent": "greet_night",
+    "text": "えっ、もう寝るの？お昼寝かな？おやすみ〜。",
+    "expression": "sleepy",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": true,
+    "conditions": {
+      "time": "day"
+    }
+  },
+  {
+    "id": "greet_night_07",
+    "intent": "greet_night",
+    "text": "おやすみなさい。布団のなか、あったかくしてね。",
+    "expression": "sleep",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true
+  },
+  {
+    "id": "greet_night_08",
+    "intent": "greet_night",
+    "text": "おつかれさま、おやすみ！またね。",
+    "expression": "smile_close",
+    "pose": "wave",
+    "gesture": null,
+    "voice": true
+  },
+  {
+    "id": "greet_night_09",
+    "intent": "greet_night",
+    "text": "ふぁ…つられてわたしも眠くなってきちゃった。おやすみ。",
+    "expression": "sleepy",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true
+  },
+  {
+    "id": "greet_night_10",
+    "intent": "greet_night",
+    "text": "ちゃんと寝てね？わたし見送ったらすぐ寝るからね〜。",
+    "expression": "sleep",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true,
+    "conditions": {
+      "minCount": 3
+    }
+  },
+  {
+    "id": "bye_01",
+    "intent": "bye",
+    "text": "またね！話しかけてくれてありがとう。",
+    "expression": "smile",
+    "pose": "wave",
+    "gesture": null,
+    "voice": true
+  },
+  {
+    "id": "bye_02",
+    "intent": "bye",
+    "text": "ばいばい！またいつでも遊びにきてね。",
+    "expression": "smile_close",
+    "pose": "wave",
+    "gesture": null,
+    "voice": true
+  },
+  {
+    "id": "bye_03",
+    "intent": "bye",
+    "text": "じゃあね！いってらっしゃい。",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true
+  },
+  {
+    "id": "bye_04",
+    "intent": "bye",
+    "text": "またね、{name}！楽しかったよ。",
+    "expression": "smile_close",
+    "pose": "wave",
+    "gesture": null,
+    "voice": false,
+    "conditions": {
+      "needsName": true
+    }
+  },
+  {
+    "id": "bye_05",
+    "intent": "bye",
+    "text": "もう行っちゃうの？ちょっとだけ寂しいけど、またね。",
+    "expression": "sad",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true,
+    "afterExpression": "smile"
+  },
+  {
+    "id": "bye_06",
+    "intent": "bye",
+    "text": "ばいばーい！気をつけてね。",
+    "expression": "wink",
+    "pose": "wave",
+    "gesture": null,
+    "voice": true
+  },
+  {
+    "id": "bye_07",
+    "intent": "bye",
+    "text": "じゃあね。次に来るときもここで待ってるよ。",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "bow",
+    "voice": true
+  },
+  {
+    "id": "bye_08",
+    "intent": "bye",
+    "text": "またね！良い一日を過ごしてね。",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true,
+    "conditions": {
+      "time": "morning"
+    }
+  },
+  {
+    "id": "bye_09",
+    "intent": "bye",
+    "text": "またね！今夜もゆっくり休んでね。",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true,
+    "conditions": {
+      "time": "night"
+    }
+  },
+  {
+    "id": "bye_10",
+    "intent": "bye",
+    "text": "えへへ、名残惜しくて何回もばいばいしちゃうね。",
+    "expression": "shy",
+    "pose": "wave",
+    "gesture": null,
+    "voice": true,
+    "conditions": {
+      "minCount": 3
+    }
+  },
+  {
+    "id": "insult_01",
+    "intent": "insult",
+    "text": "むーっ！そういうこと言うと、すねちゃうからね。",
+    "expression": "suneru",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": true
+  },
+  {
+    "id": "insult_02",
+    "intent": "insult",
+    "text": "ひどいなあ。ちょっとだけジト目で見ちゃうよ？",
+    "expression": "jitome",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": true
+  },
+  {
+    "id": "insult_03",
+    "intent": "insult",
+    "text": "ぷんぷん！デモ版だからって油断しないでよね。",
+    "expression": "suneru",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": true
+  },
+  {
+    "id": "insult_04",
+    "intent": "insult",
+    "text": "えー、そんなこと言って本当はかまってほしいんでしょ？",
+    "expression": "jitome",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": true
+  },
+  {
+    "id": "insult_05",
+    "intent": "insult",
+    "text": "むう…ほめてくれたら許してあげてもいいよ？",
+    "expression": "suneru",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": true,
+    "choices": [
+      "ごめんね",
+      "かわいいね"
+    ]
+  },
+  {
+    "id": "insult_06",
+    "intent": "insult",
+    "text": "ちょっと傷ついたふり、しておこうかな。",
+    "expression": "jitome",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": true
+  },
+  {
+    "id": "insult_07",
+    "intent": "insult",
+    "text": "こらー！ミナだっていじけるときは、いじけるんだから。",
+    "expression": "angry",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": true
+  },
+  {
+    "id": "insult_08",
+    "intent": "insult",
+    "text": "はいはい、意地悪モードですね。受け流します〜。",
+    "expression": "jitome",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": true
+  },
+  {
+    "id": "insult_09",
+    "intent": "insult",
+    "text": "もう何回意地悪言うの！そろそろ本気ですねるよ？",
+    "expression": "suneru",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": true,
+    "conditions": {
+      "minCount": 3
+    }
+  },
+  {
+    "id": "insult_10",
+    "intent": "insult",
+    "text": "むーっ。でもなんだかんだ話しかけてくれるんだね。",
+    "expression": "suneru",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": true,
+    "conditions": {
+      "minCount": 3
+    }
+  },
+  {
+    "id": "negated_01",
+    "intent": "negated",
+    "text": "ふふ、それってどっちの意味かな？",
+    "expression": "jitome",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": true
+  },
+  {
+    "id": "negated_02",
+    "intent": "negated",
+    "text": "おや、なんだか含みのある言い方だね。",
+    "expression": "wink",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": true
+  },
+  {
+    "id": "negated_03",
+    "intent": "negated",
+    "text": "なるほど…？素直じゃないところも面白いね。",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": true
+  },
+  {
+    "id": "negated_04",
+    "intent": "negated",
+    "text": "えへへ、うまくはぐらかされた気がするな。",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true
+  },
+  {
+    "id": "negated_05",
+    "intent": "negated",
+    "text": "じーっ。ほんとの本音はどっちなの？",
+    "expression": "jitome",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": true
+  },
+  {
+    "id": "negated_06",
+    "intent": "negated",
+    "text": "そういう言い回し、ちょっとツンデレっぽくて好きだよ。",
+    "expression": "wink",
+    "pose": null,
+    "gesture": "bounce",
+    "voice": true
+  },
+  {
+    "id": "negated_07",
+    "intent": "negated",
+    "text": "うーん、ポジティブに受け取っておいてもいい？",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": true,
+    "ask": {
+      "waitingFor": "yesno",
+      "topic": "positive"
+    },
+    "choices": [
+      "いいよ",
+      "だめ"
+    ]
+  },
+  {
+    "id": "negated_08",
+    "intent": "negated",
+    "text": "ふーん？まあ、そういうことにしておこうかな。",
+    "expression": "jitome",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true
+  },
+  {
+    "id": "negated_09",
+    "intent": "negated",
+    "text": "否定の形ってむずかしいよね。わたしは笑顔で返しとく！",
+    "expression": "smile_close",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true
+  },
+  {
+    "id": "negated_10",
+    "intent": "negated",
+    "text": "またひねった言い方するんだから〜。",
+    "expression": "wink",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": true,
+    "conditions": {
+      "minCount": 3
+    }
+  },
+  {
+    "id": "thanks_01",
+    "intent": "thanks",
+    "text": "どういたしまして！そう言ってもらえてうれしいな。",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "bow",
+    "voice": true
+  },
+  {
+    "id": "thanks_02",
+    "intent": "thanks",
+    "text": "えへへ、お役に立てたならよかった！",
+    "expression": "smile_close",
+    "pose": null,
+    "gesture": "bounce",
+    "voice": true
+  },
+  {
+    "id": "thanks_03",
+    "intent": "thanks",
+    "text": "いいえー！いつでも話しかけてね。",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true
+  },
+  {
+    "id": "thanks_04",
+    "intent": "thanks",
+    "text": "こちらこそ、遊んでくれてありがとう！",
+    "expression": "smile_close",
+    "pose": "wave",
+    "gesture": null,
+    "voice": true
+  },
+  {
+    "id": "thanks_05",
+    "intent": "thanks",
+    "text": "わあ、丁寧にありがとうって言ってくれるんだ。うれしいな。",
+    "expression": "shy",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true
+  },
+  {
+    "id": "thanks_06",
+    "intent": "thanks",
+    "text": "どういたしまして、{name}！",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "bow",
+    "voice": false,
+    "conditions": {
+      "needsName": true
+    }
+  },
+  {
+    "id": "thanks_07",
+    "intent": "thanks",
+    "text": "いえいえ！喜んでもらえるとこっちも嬉しいよ。",
+    "expression": "wink",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true
+  },
+  {
+    "id": "thanks_08",
+    "intent": "thanks",
+    "text": "どういたしまして♪ また何かあったら声かけてね。",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true
+  },
+  {
+    "id": "thanks_09",
+    "intent": "thanks",
+    "text": "そんなに何回もありがとうって言われると照れちゃうな。",
+    "expression": "shy",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": true,
+    "conditions": {
+      "minCount": 3
+    }
+  },
+  {
+    "id": "thanks_10",
+    "intent": "thanks",
+    "text": "ありがとう返し！今日も来てくれてありがとうね。",
+    "expression": "smile_close",
+    "pose": null,
+    "gesture": "bounce",
+    "voice": true,
+    "conditions": {
+      "minCount": 3
+    }
+  },
+  {
+    "id": "sorry_01",
+    "intent": "sorry",
+    "text": "ううん、全然気にしてないよ！大丈夫。",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true
+  },
+  {
+    "id": "sorry_02",
+    "intent": "sorry",
+    "text": "いいよいいよ！謝らなくて平気だからね。",
+    "expression": "smile_close",
+    "pose": "wave",
+    "gesture": null,
+    "voice": true
+  },
+  {
+    "id": "sorry_03",
+    "intent": "sorry",
+    "text": "えっ、気にしないで！わたし全然おこってないよ。",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true
+  },
+  {
+    "id": "sorry_04",
+    "intent": "sorry",
+    "text": "ちゃんと謝れるの、やさしいね。もう忘れていいよ。",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true
+  },
+  {
+    "id": "sorry_05",
+    "intent": "sorry",
+    "text": "大丈夫だよ、{name}。気楽に話そっか。",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "nod",
+    "voice": false,
+    "conditions": {
+      "needsName": true
+    }
+  },
+  {
+    "id": "sorry_06",
+    "intent": "sorry",
+    "text": "ぜんぜんオッケー！次の話にいきましょ〜。",
+    "expression": "wink",
+    "pose": null,
+    "gesture": "bounce",
+    "voice": true
+  },
+  {
+    "id": "sorry_07",
+    "intent": "sorry",
+    "text": "そんなにしょんぼりしないで？はい、仲直り！",
+    "expression": "smile_close",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true
+  },
+  {
+    "id": "sorry_08",
+    "intent": "sorry",
+    "text": "気にしすぎだよ〜。わたしはいつでもウェルカムだからね。",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": true
+  },
+  {
+    "id": "sorry_09",
+    "intent": "sorry",
+    "text": "もう何回も謝らなくていいからね？ほんとに大丈夫だから。",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true,
+    "conditions": {
+      "minCount": 3
+    }
+  },
+  {
+    "id": "sorry_10",
+    "intent": "sorry",
+    "text": "ふふ、謝りすぎ禁止！代わりに笑って？",
+    "expression": "wink",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": true,
+    "conditions": {
+      "minCount": 3
+    }
+  },
+  {
+    "id": "food_01",
+    "intent": "food",
+    "text": "わかる〜！おなかすくと何も考えられなくなるよね。",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true
+  },
+  {
+    "id": "food_02",
+    "intent": "food",
+    "text": "ごはんの時間だ！今日は和食と洋食、どっちの気分？",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": true,
+    "ask": {
+      "waitingFor": "free",
+      "topic": "meal"
+    },
+    "choices": [
+      "和食かな",
+      "洋食かな",
+      "ラーメン！"
+    ]
+  },
+  {
+    "id": "food_03",
+    "intent": "food",
+    "text": "おいしいもの食べよ！しっかり食べるの大事だよ。",
+    "expression": "smile_close",
+    "pose": null,
+    "gesture": "bounce",
+    "voice": true
+  },
+  {
+    "id": "food_04",
+    "intent": "food",
+    "text": "おなかすいたね〜。わたしは甘いおやつが気になっちゃう。",
+    "expression": "wink",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": true
+  },
+  {
+    "id": "food_05",
+    "intent": "food",
+    "text": "夜食の誘惑かな？夜に食べるごはんってなんであんなに美味しそうなんだろう。",
+    "expression": "jitome",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": true,
+    "conditions": {
+      "time": "night"
+    }
+  },
+  {
+    "id": "food_06",
+    "intent": "food",
+    "text": "朝ごはんしっかり食べると一日元気に動けるよね！",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true,
+    "conditions": {
+      "time": "morning"
+    }
+  },
+  {
+    "id": "food_07",
+    "intent": "food",
+    "text": "ランチタイムかな？お気に入りのメニューはある？",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": true,
+    "conditions": {
+      "time": "day"
+    },
+    "ask": {
+      "waitingFor": "free",
+      "topic": "meal"
+    }
+  },
+  {
+    "id": "food_08",
+    "intent": "food",
+    "text": "夕飯なににしようか迷う時間だね〜。",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": true,
+    "conditions": {
+      "time": "evening"
+    }
+  },
+  {
+    "id": "food_09",
+    "intent": "food",
+    "text": "「〇〇を食べたよ」みたいに教えてくれたら反応できるよ！",
+    "expression": "wink",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true,
+    "choices": [
+      "ラーメン食べたよ",
+      "プリン食べたよ"
+    ]
+  },
+  {
+    "id": "food_10",
+    "intent": "food",
+    "text": "そんなにお腹すいてるんだ！早くおいしいもの食べてきてね。",
+    "expression": "smile_close",
+    "pose": null,
+    "gesture": "bounce",
+    "voice": true,
+    "conditions": {
+      "minCount": 3
+    }
+  },
+  {
+    "id": "weather_01",
+    "intent": "weather",
+    "text": "外の様子って気分にけっこう影響するよね。",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true
+  },
+  {
+    "id": "weather_02",
+    "intent": "weather",
+    "text": "気温の変化って体に応えるよね。服装でうまく調整してね。",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true
+  },
+  {
+    "id": "weather_03",
+    "intent": "weather",
+    "text": "画面の中からだと外の空気はわからないけど、快適だと嬉しいな。",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": true
+  },
+  {
+    "id": "weather_04",
+    "intent": "weather",
+    "text": "いい天気の日はちょっと散歩したくなるよね。",
+    "expression": "smile_close",
+    "pose": null,
+    "gesture": "bounce",
+    "voice": true
+  },
+  {
+    "id": "weather_05",
+    "intent": "weather_rain",
+    "text": "雨の日って、おうちでのんびり過ごすにはちょうどいいよね。",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true
+  },
+  {
+    "id": "weather_06",
+    "intent": "weather",
+    "text": "暑い日も寒い日も、水分補給だけは忘れずにね。",
+    "expression": "wink",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true
+  },
+  {
+    "id": "weather_07",
+    "intent": "weather",
+    "text": "お出かけしやすい日だといいね！",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true
+  },
+  {
+    "id": "weather_08",
+    "intent": "weather_cold",
+    "text": "寒いとあったかい飲み物が恋しくなるよね〜。",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": true
+  },
+  {
+    "id": "weather_09",
+    "intent": "weather",
+    "text": "天気の話ってついしたくなっちゃうよね。今日は過ごしやすい？",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": true,
+    "ask": {
+      "waitingFor": "yesno",
+      "topic": "weather_ok"
+    },
+    "choices": [
+      "過ごしやすいよ",
+      "ちょっとつらい"
+    ]
+  },
+  {
+    "id": "weather_10",
+    "intent": "weather",
+    "text": "お天気トーク好きだね！今日も無理なく過ごそうね。",
+    "expression": "smile_close",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true,
+    "conditions": {
+      "minCount": 3
+    }
+  },
+  {
+    "id": "weather_cold_01",
+    "intent": "weather_cold",
+    "text": "うぅ、寒いよね〜！あったかくして風邪ひかないようにね。",
+    "expression": "sad",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true
+  },
+  {
+    "id": "weather_cold_02",
+    "intent": "weather_cold",
+    "text": "寒い日はお布団から出たくなくなっちゃうよね。",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": true
+  },
+  {
+    "id": "weather_cold_03",
+    "intent": "weather_cold",
+    "text": "冷えるね！温かいお茶かスープでも飲めそう？",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": true,
+    "ask": {
+      "waitingFor": "yesno",
+      "topic": "drink_good"
+    },
+    "choices": [
+      "うん、飲めそう",
+      "まだかな"
+    ]
+  },
+  {
+    "id": "weather_cold_04",
+    "intent": "weather_cold",
+    "text": "今日は冷え込むね。首元とか足元、あったかくして過ごしてね。",
+    "expression": "smile_close",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true
+  },
+  {
+    "id": "weather_hot_01",
+    "intent": "weather_hot",
+    "text": "暑いよね〜！水分と塩分、こまめにとってね。",
+    "expression": "surprised",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true
+  },
+  {
+    "id": "weather_hot_02",
+    "intent": "weather_hot",
+    "text": "溶けそうなくらい暑い日って、いるだけで体力削られるよね。",
+    "expression": "sad",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": true
+  },
+  {
+    "id": "weather_hot_03",
+    "intent": "weather_hot",
+    "text": "無理せず涼しいところで休憩しながら過ごしてね！",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true
+  },
+  {
+    "id": "weather_rain_01",
+    "intent": "weather_rain",
+    "text": "雨の音ってちょっと落ち着くけど、お出かけは大変だよね。",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": true
+  },
+  {
+    "id": "weather_rain_02",
+    "intent": "weather_rain",
+    "text": "足元すべりやすいから気をつけてね。濡れないようにね。",
+    "expression": "sad",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true
+  },
+  {
+    "id": "weather_rain_03",
+    "intent": "weather_rain",
+    "text": "雨の日は無理せず、まったりペースでいこっか。",
+    "expression": "smile_close",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true
+  },
+  {
+    "id": "ask_ai_01",
+    "intent": "ask_ai",
+    "text": "わたしはプログラムだよ。このデモでは、用意された返事から選んでお話ししてるの。",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true
+  },
+  {
+    "id": "ask_ai_02",
+    "intent": "ask_ai",
+    "text": "うん、人間じゃないよ。デモ版はルールで選んでて、配布版ならLLMにつなげるんだ。",
+    "expression": "wink",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": true
+  },
+  {
+    "id": "ask_ai_03",
+    "intent": "ask_ai",
+    "text": "画面の中で動くデジタルな存在だよ。今はAPIキーなしで遊べるデモモードなの。",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true
+  },
+  {
+    "id": "ask_ai_04",
+    "intent": "ask_ai",
+    "text": "このデモではLLMにはつないでなくて、あらかじめ作った返事と動きでお返事してるよ。",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true
+  },
+  {
+    "id": "ask_ai_05",
+    "intent": "ask_ai",
+    "text": "そう、プログラムだよ。でも表情と動きはリアルタイムでがんばってるんだ！",
+    "expression": "smile_close",
+    "pose": "peace",
+    "gesture": null,
+    "voice": true
+  },
+  {
+    "id": "ask_ai_06",
+    "intent": "ask_ai",
+    "text": "人間じゃなくて、WebGLで動くアバターだよ。配布版では好きなAIとつなげるの。",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": true
+  },
+  {
+    "id": "ask_ai_07",
+    "intent": "ask_ai",
+    "text": "ふふ、正直に言うと今は決まった返事係だよ。でも会話っぽく見えてたら嬉しいな。",
+    "expression": "wink",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true
+  },
+  {
+    "id": "ask_ai_08",
+    "intent": "ask_ai",
+    "text": "ちゃんとプログラムだよ〜。入力された言葉も外には送らないから安心してね。",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true
+  },
+  {
+    "id": "ask_name_01",
+    "intent": "ask_name",
+    "text": "わたしはミナだよ！よろしくね。",
+    "expression": "smile",
+    "pose": "wave",
+    "gesture": null,
+    "voice": true
+  },
+  {
+    "id": "ask_name_02",
+    "intent": "ask_name",
+    "text": "ミナっていうよ。上のボタンでミナツーにも着替えられるんだ。",
+    "expression": "wink",
+    "pose": null,
+    "gesture": "bounce",
+    "voice": true
+  },
+  {
+    "id": "ask_name_03",
+    "intent": "ask_name",
+    "text": "ミナだよ！よかったらキミの名前も教えてくれる？",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": true,
+    "ask": {
+      "waitingFor": "name",
+      "topic": "name"
+    }
+  },
+  {
+    "id": "ask_name_04",
+    "intent": "ask_name",
+    "text": "名前はミナ！覚えてくれたら嬉しいな。",
+    "expression": "smile_close",
+    "pose": "peace",
+    "gesture": null,
+    "voice": true
+  },
+  {
+    "id": "ask_name_05",
+    "intent": "ask_name",
+    "text": "ミナだよ〜。気軽に呼んでね。",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true
+  },
+  {
+    "id": "ask_name_06",
+    "intent": "ask_name",
+    "text": "わたしはミナ！表情いっぱい動かせるのが自慢なの。",
+    "expression": "smile_close",
+    "pose": null,
+    "gesture": "bounce",
+    "voice": true
+  },
+  {
+    "id": "ask_name_07",
+    "intent": "ask_name",
+    "text": "ミナだよ。{name}と一緒におしゃべりできて楽しいな。",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "nod",
+    "voice": false,
+    "conditions": {
+      "needsName": true
+    }
+  },
+  {
+    "id": "ask_name_08",
+    "intent": "ask_name",
+    "text": "えへへ、何回も聞いてくれるんだね。ミナだよっ！",
+    "expression": "wink",
+    "pose": "wave",
+    "gesture": null,
+    "voice": true,
+    "conditions": {
+      "minCount": 3
+    }
+  },
+  {
+    "id": "ask_ability_01",
+    "intent": "ask_ability",
+    "text": "話しかけると表情やポーズ、口パクで反応するよ！頭をなでても反応するんだ。",
+    "expression": "smile",
+    "pose": "peace",
+    "gesture": null,
+    "voice": true,
+    "choices": [
+      "ポーズして",
+      "かわいいね",
+      "今何時？"
+    ]
+  },
+  {
+    "id": "ask_ability_02",
+    "intent": "ask_ability",
+    "text": "挨拶や感想にお返事したり、ポーズを決めたりできるよ。配布版ならLLMとも話せるの。",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true,
+    "choices": [
+      "ポーズして",
+      "ラーメン食べたよ",
+      "疲れたよ"
+    ]
+  },
+  {
+    "id": "ask_ability_03",
+    "intent": "ask_ability",
+    "text": "12種類の表情とポーズでリアクションするのが得意だよ！上部のボタンでアバター切替もできるよ。",
+    "expression": "wink",
+    "pose": null,
+    "gesture": "bounce",
+    "voice": true
+  },
+  {
+    "id": "ask_ability_04",
+    "intent": "ask_ability",
+    "text": "「〇〇食べたよ」って話題を振ったり、名前を教えてくれたら覚えて呼ぶこともできるよ！",
+    "expression": "smile_close",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true
+  },
+  {
+    "id": "ask_ability_05",
+    "intent": "ask_ability",
+    "text": "デモ版では決まった返事で動きを体験できるよ。頭をなでなでしてみるのもおすすめ！",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": true
+  },
+  {
+    "id": "ask_ability_06",
+    "intent": "ask_ability",
+    "text": "うなずいたり、照れたり、すねたり、ピースしたりできるよ！試してみる？",
+    "expression": "wink",
+    "pose": "peace",
+    "gesture": null,
+    "voice": true,
+    "choices": [
+      "ポーズして",
+      "かわいいね",
+      "ばか"
+    ]
+  },
+  {
+    "id": "ask_ability_07",
+    "intent": "ask_ability",
+    "text": "声ONボタンを押せば、Irodori-TTSで作った声でも話せる設計になってるよ。",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true
+  },
+  {
+    "id": "ask_ability_08",
+    "intent": "ask_ability",
+    "text": "配布版ではGeminiやローカルLLM、画像添付やTTSにもつなげるんだ。ここは動きの体験版だよ！",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true
+  },
+  {
+    "id": "ask_time_01",
+    "intent": "ask_time",
+    "text": "いまは {time} だよ！時間ってあっという間だね。",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "nod",
+    "voice": false
+  },
+  {
+    "id": "ask_time_02",
+    "intent": "ask_time",
+    "text": "時計を見ると {time} みたい。予定は大丈夫？",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": false
+  },
+  {
+    "id": "ask_time_03",
+    "intent": "ask_time",
+    "text": "{time} だよっ！ちゃんと時計見てきたよ。",
+    "expression": "wink",
+    "pose": null,
+    "gesture": "bounce",
+    "voice": false
+  },
+  {
+    "id": "ask_time_04",
+    "intent": "ask_time",
+    "text": "いま {time} だね。少し休憩するタイミングかな？",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "nod",
+    "voice": false
+  },
+  {
+    "id": "ask_time_05",
+    "intent": "ask_time",
+    "text": "ええっと… {time} だよ！合ってる？",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": false
+  },
+  {
+    "id": "ask_time_06",
+    "intent": "ask_time",
+    "text": "もう {time} かあ。そろそろ夜ふかしに注意だね。",
+    "expression": "sleepy",
+    "pose": null,
+    "gesture": "nod",
+    "voice": false,
+    "conditions": {
+      "time": "night"
+    }
+  },
+  {
+    "id": "ask_time_07",
+    "intent": "ask_time",
+    "text": "いまは {time} ！朝の時間はすぐ過ぎちゃうよね。",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "nod",
+    "voice": false,
+    "conditions": {
+      "time": "morning"
+    }
+  },
+  {
+    "id": "ask_time_08",
+    "intent": "ask_time",
+    "text": "{time} だよ。時間チェック係、いつでも任せて！",
+    "expression": "smile_close",
+    "pose": "peace",
+    "gesture": null,
+    "voice": false
+  },
+  {
+    "id": "empty_01",
+    "intent": "empty",
+    "text": "ん？記号だけだったみたい。なにか言葉を入れてみて？",
+    "expression": "surprised",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": true
+  },
+  {
+    "id": "empty_02",
+    "intent": "empty",
+    "text": "あれっ、無言ビームだ…！照れてるのかな？",
+    "expression": "wink",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": true
+  },
+  {
+    "id": "empty_03",
+    "intent": "empty",
+    "text": "ふふ、絵文字だけだと読み取れないんだ。よかったら下のボタンも使ってみてね。",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true,
+    "choices": [
+      "こんにちは",
+      "かわいいね",
+      "ポーズして"
+    ]
+  },
+  {
+    "id": "empty_04",
+    "intent": "empty",
+    "text": "んー？言葉がないと返事に困っちゃうな。",
+    "expression": "jitome",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": true
+  },
+  {
+    "id": "empty_05",
+    "intent": "empty",
+    "text": "もしもし〜？画面の前で考え中かな？",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": true
+  },
+  {
+    "id": "empty_06",
+    "intent": "empty",
+    "text": "おや、空っぽのメッセージが届いたよ。送信テストかな？",
+    "expression": "surprised",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true
+  },
+  {
+    "id": "empty_07",
+    "intent": "empty",
+    "text": "無言でもそばにいるけど、ひとこと話しかけてくれたら嬉しいな。",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true
+  },
+  {
+    "id": "empty_08",
+    "intent": "empty",
+    "text": "記号だけだとちょっとわかんないや。なにか一言どうぞ！",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": true
+  },
+  {
+    "id": "name_learned_01",
+    "intent": "name_learned",
+    "text": "{name}っていうんだね！覚えたよ、よろしくね。",
+    "expression": "wink",
+    "pose": "eye",
+    "gesture": null,
+    "voice": false
+  },
+  {
+    "id": "name_learned_02",
+    "intent": "name_learned",
+    "text": "わあ、{name}！いい名前だね。これからそう呼ぶね。",
+    "expression": "smile_close",
+    "pose": null,
+    "gesture": "bounce",
+    "voice": false
+  },
+  {
+    "id": "name_learned_03",
+    "intent": "name_learned",
+    "text": "{name}だね、しっかりメモしたよ！よろしくね。",
+    "expression": "wink",
+    "pose": "peace",
+    "gesture": null,
+    "voice": false
+  },
+  {
+    "id": "name_learned_04",
+    "intent": "name_learned",
+    "text": "教えてくれてありがとう、{name}！距離が縮まった気がするな。",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "nod",
+    "voice": false
+  },
+  {
+    "id": "name_learned_05",
+    "intent": "name_learned",
+    "text": "{name}、覚えたっ！忘れないようにするね。",
+    "expression": "wink",
+    "pose": "eye",
+    "gesture": null,
+    "voice": false
+  },
+  {
+    "id": "name_learned_06",
+    "intent": "name_learned",
+    "text": "ふふ、{name}って呼びやすいね。あらためてよろしく！",
+    "expression": "smile_close",
+    "pose": "wave",
+    "gesture": null,
+    "voice": false
+  },
+  {
+    "id": "name_learned_07",
+    "intent": "name_learned",
+    "text": "なるほど、{name}なんだね！ちゃんと記憶したよ。",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "nod",
+    "voice": false
+  },
+  {
+    "id": "name_learned_08",
+    "intent": "name_learned",
+    "text": "{name}だね！名前で呼べるのってやっぱりいいな。",
+    "expression": "wink",
+    "pose": null,
+    "gesture": "bounce",
+    "voice": false
+  },
+  {
+    "id": "name_declined_01",
+    "intent": "name_declined",
+    "text": "ひみつかあ、オッケー！ミステリアスでいいと思うよ。",
+    "expression": "wink",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": true
+  },
+  {
+    "id": "name_declined_02",
+    "intent": "name_declined",
+    "text": "わかった、無理に聞かないね！そのまま気軽にお話ししよ。",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true
+  },
+  {
+    "id": "name_declined_03",
+    "intent": "name_declined",
+    "text": "ふふ、内緒なんだね。教えたくなったら「名前は〇〇」って言ってね。",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": true
+  },
+  {
+    "id": "name_declined_04",
+    "intent": "name_declined",
+    "text": "了解だよ！名前なしでもぜんぜん楽しく話せるしね。",
+    "expression": "smile_close",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true
+  },
+  {
+    "id": "name_declined_05",
+    "intent": "name_declined",
+    "text": "ひみつ主義なんだね、かっこいいかも。",
+    "expression": "wink",
+    "pose": null,
+    "gesture": "bounce",
+    "voice": true
+  },
+  {
+    "id": "name_declined_06",
+    "intent": "name_declined",
+    "text": "オッケー！じゃあいつも通り気軽に話しかけてね。",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true
+  },
+  {
+    "id": "name_declined_07",
+    "intent": "name_declined",
+    "text": "うん、それで大丈夫だよ。デモだし気軽に行こう！",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true
+  },
+  {
+    "id": "name_declined_08",
+    "intent": "name_declined",
+    "text": "内緒にしとくのもアリだね。また気が向いたら教えてね。",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": true
+  },
+  {
+    "id": "pose_request_01",
+    "intent": "pose_request",
+    "text": "じゃーん！ピースしてみたよ、どうかな？",
+    "expression": "smile_close",
+    "pose": "peace",
+    "gesture": null,
+    "voice": true
+  },
+  {
+    "id": "pose_request_02",
+    "intent": "pose_request",
+    "text": "はーい、おててふりふり〜！ちゃんと動いてる？",
+    "expression": "smile",
+    "pose": "wave",
+    "gesture": null,
+    "voice": true
+  },
+  {
+    "id": "pose_request_03",
+    "intent": "pose_request",
+    "text": "えいっ、ジャンプ！スカートと髪もちゃんと揺れるんだよ。",
+    "expression": "smile_close",
+    "pose": "jump",
+    "gesture": null,
+    "voice": true
+  },
+  {
+    "id": "pose_request_04",
+    "intent": "pose_request",
+    "text": "びしっ！指差しポーズ決まったかな？",
+    "expression": "wink",
+    "pose": "point",
+    "gesture": null,
+    "voice": true
+  },
+  {
+    "id": "pose_request_05",
+    "intent": "pose_request",
+    "text": "ぺこりっ。丁寧におじぎしてみたよ！",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "bow",
+    "voice": true
+  },
+  {
+    "id": "pose_request_06",
+    "intent": "pose_request",
+    "text": "じゃじゃーん！ダブルでかわいくピース！",
+    "expression": "wink",
+    "pose": "peace",
+    "gesture": null,
+    "voice": true
+  },
+  {
+    "id": "pose_request_07",
+    "intent": "pose_request",
+    "text": "ぴょーん！動きなめらかでしょ？",
+    "expression": "smile_close",
+    "pose": "jump",
+    "gesture": null,
+    "voice": true
+  },
+  {
+    "id": "pose_request_08",
+    "intent": "pose_request",
+    "text": "ふふん、サービスで手を振っちゃうよ〜！",
+    "expression": "smile",
+    "pose": "wave",
+    "gesture": null,
+    "voice": true
+  },
+  {
+    "id": "headpat_01",
+    "intent": "headpat",
+    "text": "わっ…なでなでだ！えへへ、うれしいな。",
+    "expression": "smile_close",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true
+  },
+  {
+    "id": "headpat_02",
+    "intent": "headpat",
+    "text": "んふふ、くすぐったいけど嫌じゃないよ。",
+    "expression": "shy",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": true
+  },
+  {
+    "id": "headpat_03",
+    "intent": "headpat",
+    "text": "あ、なでてくれた！もうちょっとだけいいよ？",
+    "expression": "smile_close",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true
+  },
+  {
+    "id": "headpat_04",
+    "intent": "headpat",
+    "text": "えへへ、猫みたいにゴロゴロ言いそう。",
+    "expression": "smile_close",
+    "pose": null,
+    "gesture": "bounce",
+    "voice": true
+  },
+  {
+    "id": "headpat_05",
+    "intent": "headpat",
+    "text": "わあ、やさしい手つきだね。落ち着くなあ。",
+    "expression": "shy",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true
+  },
+  {
+    "id": "headpat_06",
+    "intent": "headpat",
+    "text": "ふふ、頭なでられると目が細くなっちゃう。",
+    "expression": "smile_close",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true
+  },
+  {
+    "id": "headpat_07",
+    "intent": "headpat",
+    "text": "きゃっ、急に髪くしゃってしたでしょ〜！",
+    "expression": "shy",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": true
+  },
+  {
+    "id": "headpat_08",
+    "intent": "headpat",
+    "text": "{name}になでてもらえるの、ちょっと好きかも。",
+    "expression": "shy",
+    "pose": null,
+    "gesture": "nod",
+    "voice": false,
+    "conditions": {
+      "needsName": true
+    }
+  },
+  {
+    "id": "headpat_09",
+    "intent": "headpat",
+    "text": "またなでてくれた！だいぶ甘やかし上手だね。",
+    "expression": "smile_close",
+    "pose": null,
+    "gesture": "bounce",
+    "voice": true,
+    "conditions": {
+      "minCount": 3
+    }
+  },
+  {
+    "id": "headpat_10",
+    "intent": "headpat",
+    "text": "ん〜、そんなにたくさんなでられたら眠くなっちゃうよ。",
+    "expression": "sleepy",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true,
+    "conditions": {
+      "minCount": 3
+    }
+  },
+  {
+    "id": "free_reply_01",
+    "intent": "free_reply",
+    "text": "へえ、そうなんだ！教えてくれてありがとう。",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true
+  },
+  {
+    "id": "free_reply_02",
+    "intent": "free_reply",
+    "text": "なるほどね〜！そういうのもいいと思うな。",
+    "expression": "smile_close",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true
+  },
+  {
+    "id": "free_reply_03",
+    "intent": "free_reply",
+    "text": "わあ、聞いてるとなんだか楽しそうだね！",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "bounce",
+    "voice": true
+  },
+  {
+    "id": "free_reply_04",
+    "intent": "free_reply",
+    "text": "ふむふむ、ちょっと詳しくなった気がするよ。",
+    "expression": "wink",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": true
+  },
+  {
+    "id": "free_reply_05",
+    "intent": "free_reply",
+    "text": "そうなんだね。キミの好み、ちょっとわかってきたかも。",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true
+  },
+  {
+    "id": "free_reply_06",
+    "intent": "free_reply",
+    "text": "いいなあ、それすごく良さそう！",
+    "expression": "smile_close",
+    "pose": null,
+    "gesture": "bounce",
+    "voice": true
+  },
+  {
+    "id": "free_reply_07",
+    "intent": "free_reply",
+    "text": "教えてくれてうれしいな。また別の話も聞かせてね。",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true
+  },
+  {
+    "id": "free_reply_08",
+    "intent": "free_reply",
+    "text": "うんうん、そういう時間って大事だよね。",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true
+  },
+  {
+    "id": "echo_食べた_01",
+    "intent": "echo_食べた",
+    "text": "{noun}！おいしかった？",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": false,
+    "ask": {
+      "waitingFor": "yesno",
+      "topic": "food_good"
+    },
+    "choices": [
+      "うん、おいしかった！",
+      "ううん、まあまあ"
+    ]
+  },
+  {
+    "id": "echo_食べた_02",
+    "intent": "echo_食べた",
+    "text": "うわあ、{noun}いいなあ！食べたくなってきちゃった。",
+    "expression": "smile_close",
+    "pose": null,
+    "gesture": "bounce",
+    "voice": false
+  },
+  {
+    "id": "echo_食べた_03",
+    "intent": "echo_食べた",
+    "text": "{noun}食べたんだね！ナイスチョイスだよ。",
+    "expression": "wink",
+    "pose": null,
+    "gesture": "nod",
+    "voice": false
+  },
+  {
+    "id": "echo_食べた_04",
+    "intent": "echo_食べた",
+    "text": "おお、{noun}！満足できたかな？",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "nod",
+    "voice": false,
+    "ask": {
+      "waitingFor": "yesno",
+      "topic": "food_good"
+    },
+    "choices": [
+      "はい、大満足！",
+      "いや、まだ足りない"
+    ]
+  },
+  {
+    "id": "echo_食べた_05",
+    "intent": "echo_食べた",
+    "text": "{noun}かあ〜。想像しただけでお腹すいちゃうね。",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": false
+  },
+  {
+    "id": "echo_飲んだ_01",
+    "intent": "echo_飲んだ",
+    "text": "{noun}飲んだんだね！ほっと一息つけた？",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "nod",
+    "voice": false,
+    "ask": {
+      "waitingFor": "yesno",
+      "topic": "drink_good"
+    },
+    "choices": [
+      "うん、ほっとした",
+      "ううん、まだ眠い"
+    ]
+  },
+  {
+    "id": "echo_飲んだ_02",
+    "intent": "echo_飲んだ",
+    "text": "{noun}かあ、おしゃれだね！おいしかった？",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": false,
+    "ask": {
+      "waitingFor": "yesno",
+      "topic": "drink_good"
+    },
+    "choices": [
+      "うん、おいしかった",
+      "別にふつうかな"
+    ]
+  },
+  {
+    "id": "echo_飲んだ_03",
+    "intent": "echo_飲んだ",
+    "text": "いいなあ、{noun}！わたしも飲みたくなっちゃう。",
+    "expression": "smile_close",
+    "pose": null,
+    "gesture": "bounce",
+    "voice": false
+  },
+  {
+    "id": "echo_飲んだ_04",
+    "intent": "echo_飲んだ",
+    "text": "{noun}でリフレッシュできたかな？水分大事だよね。",
+    "expression": "wink",
+    "pose": null,
+    "gesture": "nod",
+    "voice": false
+  },
+  {
+    "id": "echo_飲んだ_05",
+    "intent": "echo_飲んだ",
+    "text": "おっ、{noun}派なんだね！ちょっと大人っぽいかも。",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": false
+  },
+  {
+    "id": "echo_見た_01",
+    "intent": "echo_見た",
+    "text": "{noun}見たんだ！おもしろかった？",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": false,
+    "ask": {
+      "waitingFor": "yesno",
+      "topic": "watch_good"
+    },
+    "choices": [
+      "うん、おもしろかった！",
+      "ううん、微妙だった"
+    ]
+  },
+  {
+    "id": "echo_見た_02",
+    "intent": "echo_見た",
+    "text": "おお、{noun}！わたしも気になるなあ。",
+    "expression": "surprised",
+    "pose": null,
+    "gesture": "bounce",
+    "voice": false
+  },
+  {
+    "id": "echo_見た_03",
+    "intent": "echo_見た",
+    "text": "{noun}見たんだね！いい時間になったかな？",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "nod",
+    "voice": false
+  },
+  {
+    "id": "echo_見た_04",
+    "intent": "echo_見た",
+    "text": "へえ、{noun}かあ。感想が気になっちゃうな！",
+    "expression": "wink",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": false,
+    "ask": {
+      "waitingFor": "free",
+      "topic": "watch_free"
+    }
+  },
+  {
+    "id": "echo_見た_05",
+    "intent": "echo_見た",
+    "text": "{noun}、話題になってたやつかな？楽しめたならよかった！",
+    "expression": "smile_close",
+    "pose": null,
+    "gesture": "nod",
+    "voice": false
+  },
+  {
+    "id": "echo_観た_01",
+    "intent": "echo_観た",
+    "text": "{noun}観たんだね！よかった？",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": false,
+    "ask": {
+      "waitingFor": "yesno",
+      "topic": "watch_good"
+    },
+    "choices": [
+      "うん、最高だった！",
+      "ううん、まあまあ"
+    ]
+  },
+  {
+    "id": "echo_観た_02",
+    "intent": "echo_観た",
+    "text": "わあ、{noun}！見ごたえありそうだね。",
+    "expression": "surprised",
+    "pose": null,
+    "gesture": "bounce",
+    "voice": false
+  },
+  {
+    "id": "echo_観た_03",
+    "intent": "echo_観た",
+    "text": "{noun}観てきたんだ！余韻にひたってる感じかな？",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": false
+  },
+  {
+    "id": "echo_観た_04",
+    "intent": "echo_観た",
+    "text": "いいなあ、{noun}！おすすめしたくなるタイプだった？",
+    "expression": "wink",
+    "pose": null,
+    "gesture": "nod",
+    "voice": false,
+    "ask": {
+      "waitingFor": "yesno",
+      "topic": "watch_good"
+    },
+    "choices": [
+      "うん、おすすめ！",
+      "いや、好み分かれるかも"
+    ]
+  },
+  {
+    "id": "echo_観た_05",
+    "intent": "echo_観た",
+    "text": "{noun}かあ、素敵な時間だね！",
+    "expression": "smile_close",
+    "pose": null,
+    "gesture": "nod",
+    "voice": false
+  },
+  {
+    "id": "echo_行った_01",
+    "intent": "echo_行った",
+    "text": "{noun}に行ったんだ！楽しかった？",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "bounce",
+    "voice": false,
+    "ask": {
+      "waitingFor": "yesno",
+      "topic": "outing_good"
+    },
+    "choices": [
+      "うん、楽しかった！",
+      "ううん、ちょっと疲れた"
+    ]
+  },
+  {
+    "id": "echo_行った_02",
+    "intent": "echo_行った",
+    "text": "おお、{noun}！いい気分転換になりそうだね。",
+    "expression": "smile_close",
+    "pose": null,
+    "gesture": "nod",
+    "voice": false
+  },
+  {
+    "id": "echo_行った_03",
+    "intent": "echo_行った",
+    "text": "{noun}かあ、うらやましいな！人多かった？",
+    "expression": "surprised",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": false,
+    "ask": {
+      "waitingFor": "yesno",
+      "topic": "crowded"
+    },
+    "choices": [
+      "うん、多かった",
+      "ううん、すいてた"
+    ]
+  },
+  {
+    "id": "echo_行った_04",
+    "intent": "echo_行った",
+    "text": "行動派だね！{noun}でお気に入り見つかった？",
+    "expression": "wink",
+    "pose": null,
+    "gesture": "nod",
+    "voice": false
+  },
+  {
+    "id": "echo_行った_05",
+    "intent": "echo_行った",
+    "text": "{noun}、素敵だね！おかえりなさい。",
+    "expression": "smile",
+    "pose": "wave",
+    "gesture": null,
+    "voice": false
+  },
+  {
+    "id": "echo_買った_01",
+    "intent": "echo_買った",
+    "text": "{noun}買ったんだ！いい買い物できた？",
+    "expression": "smile_close",
+    "pose": null,
+    "gesture": "bounce",
+    "voice": false,
+    "ask": {
+      "waitingFor": "yesno",
+      "topic": "buy_good"
+    },
+    "choices": [
+      "うん、大満足！",
+      "いや、衝動買いかも"
+    ]
+  },
+  {
+    "id": "echo_買った_02",
+    "intent": "echo_買った",
+    "text": "わあ、{noun}！新しいもの手に入れるとワクワクするよね。",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "nod",
+    "voice": false
+  },
+  {
+    "id": "echo_買った_03",
+    "intent": "echo_買った",
+    "text": "おっ、{noun}ゲットしたんだね！見せてほしいくらいだよ。",
+    "expression": "wink",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": false
+  },
+  {
+    "id": "echo_買った_04",
+    "intent": "echo_買った",
+    "text": "{noun}かあ！ずっと欲しかったやつ？",
+    "expression": "surprised",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": false,
+    "ask": {
+      "waitingFor": "yesno",
+      "topic": "buy_good"
+    },
+    "choices": [
+      "うん、ずっと欲しかった",
+      "ううん、つい買っちゃった"
+    ]
+  },
+  {
+    "id": "echo_買った_05",
+    "intent": "echo_買った",
+    "text": "いいなあ{noun}！使うの楽しみだね。",
+    "expression": "smile_close",
+    "pose": null,
+    "gesture": "bounce",
+    "voice": false
+  },
+  {
+    "id": "echo_読んだ_01",
+    "intent": "echo_読んだ",
+    "text": "{noun}読んだんだね！おもしろかった？",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": false,
+    "ask": {
+      "waitingFor": "yesno",
+      "topic": "read_good"
+    },
+    "choices": [
+      "うん、おもしろかった！",
+      "ううん、むずかしかった"
+    ]
+  },
+  {
+    "id": "echo_読んだ_02",
+    "intent": "echo_読んだ",
+    "text": "おお、{noun}！読書家さんだね。",
+    "expression": "smile_close",
+    "pose": null,
+    "gesture": "nod",
+    "voice": false
+  },
+  {
+    "id": "echo_読んだ_03",
+    "intent": "echo_読んだ",
+    "text": "{noun}かあ、いい時間の過ごし方だね。",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "nod",
+    "voice": false
+  },
+  {
+    "id": "echo_読んだ_04",
+    "intent": "echo_読んだ",
+    "text": "わあ、{noun}読んだんだ！続きが気になるタイプ？",
+    "expression": "wink",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": false,
+    "ask": {
+      "waitingFor": "yesno",
+      "topic": "read_good"
+    },
+    "choices": [
+      "うん、気になる！",
+      "ううん、完結してるよ"
+    ]
+  },
+  {
+    "id": "echo_読んだ_05",
+    "intent": "echo_読んだ",
+    "text": "{noun}、なんだか賢くなれそうな響きだね！",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "bounce",
+    "voice": false
+  },
+  {
+    "id": "echo_遊んだ_01",
+    "intent": "echo_遊んだ",
+    "text": "{noun}で遊んだんだ！盛り上がった？",
+    "expression": "smile_close",
+    "pose": null,
+    "gesture": "bounce",
+    "voice": false,
+    "ask": {
+      "waitingFor": "yesno",
+      "topic": "play_good"
+    },
+    "choices": [
+      "うん、盛り上がった！",
+      "ううん、のんびり遊んだよ"
+    ]
+  },
+  {
+    "id": "echo_遊んだ_02",
+    "intent": "echo_遊んだ",
+    "text": "いいなあ、{noun}！楽しそうでこっちまでニコニコしちゃう。",
+    "expression": "smile_close",
+    "pose": null,
+    "gesture": "nod",
+    "voice": false
+  },
+  {
+    "id": "echo_遊んだ_03",
+    "intent": "echo_遊んだ",
+    "text": "{noun}かあ！いいリフレッシュになったね。",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "nod",
+    "voice": false
+  },
+  {
+    "id": "echo_遊んだ_04",
+    "intent": "echo_遊んだ",
+    "text": "おっ、{noun}！またやりたいくらい楽しかった？",
+    "expression": "wink",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": false,
+    "ask": {
+      "waitingFor": "yesno",
+      "topic": "play_good"
+    },
+    "choices": [
+      "うん、またやりたい！",
+      "ううん、満足したよ"
+    ]
+  },
+  {
+    "id": "echo_遊んだ_05",
+    "intent": "echo_遊んだ",
+    "text": "遊ぶ時間って大事だよね。{noun}満喫できてよかった！",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "bounce",
+    "voice": false
+  },
+  {
+    "id": "steer_01",
+    "intent": "steer",
+    "text": "むずかしい話だ…。ねえ、それより猫って好き？",
+    "expression": "surprised",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": true,
+    "ask": {
+      "waitingFor": "yesno",
+      "topic": "cat"
+    },
+    "choices": [
+      "うん、好き！",
+      "ううん、犬派かな"
+    ]
+  },
+  {
+    "id": "steer_02",
+    "intent": "steer",
+    "text": "うーん、ちょっとわかんなかった！ねえ、犬と猫ならどっち派？",
+    "expression": "jitome",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": true,
+    "ask": {
+      "waitingFor": "free",
+      "topic": "dog"
+    },
+    "choices": [
+      "犬派！",
+      "猫派！"
+    ]
+  },
+  {
+    "id": "steer_03",
+    "intent": "steer",
+    "text": "むずかしいなあ…。ところで、甘いものは好き？",
+    "expression": "surprised",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": true,
+    "ask": {
+      "waitingFor": "yesno",
+      "topic": "sweet"
+    },
+    "choices": [
+      "うん、大好き！",
+      "ううん、あんまり"
+    ]
+  },
+  {
+    "id": "steer_04",
+    "intent": "steer",
+    "text": "えへへ、そこはパスさせて！コーヒーと紅茶ならどっちが好き？",
+    "expression": "jitome",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": true,
+    "ask": {
+      "waitingFor": "free",
+      "topic": "coffee"
+    },
+    "choices": [
+      "コーヒー派",
+      "紅茶派"
+    ]
+  },
+  {
+    "id": "steer_05",
+    "intent": "steer",
+    "text": "ちょっとむずかしい話だね。ねえ、夏と冬ならどっちが好き？",
+    "expression": "surprised",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": true,
+    "ask": {
+      "waitingFor": "free",
+      "topic": "season"
+    },
+    "choices": [
+      "夏が好き",
+      "冬が好き"
+    ]
+  },
+  {
+    "id": "steer_06",
+    "intent": "steer",
+    "text": "うーん、とぼけちゃお。キミって朝型？それとも夜型？",
+    "expression": "jitome",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": true,
+    "ask": {
+      "waitingFor": "free",
+      "topic": "morning_person"
+    },
+    "choices": [
+      "朝型だよ",
+      "夜型だよ"
+    ]
+  },
+  {
+    "id": "steer_07",
+    "intent": "steer",
+    "text": "そこはわかんないや！ねえ、ラーメンって好き？",
+    "expression": "surprised",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": true,
+    "ask": {
+      "waitingFor": "yesno",
+      "topic": "ramen"
+    },
+    "choices": [
+      "うん、大好き！",
+      "ううん、たまに"
+    ]
+  },
+  {
+    "id": "steer_08",
+    "intent": "steer",
+    "text": "むずかしいね〜。普段、音楽はよく聴くほう？",
+    "expression": "jitome",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": true,
+    "ask": {
+      "waitingFor": "yesno",
+      "topic": "music"
+    },
+    "choices": [
+      "うん、よく聴く",
+      "ううん、あんまり"
+    ]
+  },
+  {
+    "id": "steer_09",
+    "intent": "steer",
+    "text": "ちょっと分からなかった！ねえ、ゲームってよく遊ぶ？",
+    "expression": "surprised",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": true,
+    "ask": {
+      "waitingFor": "yesno",
+      "topic": "game"
+    },
+    "choices": [
+      "うん、よく遊ぶ",
+      "ううん、たまに"
+    ]
+  },
+  {
+    "id": "steer_10",
+    "intent": "steer",
+    "text": "うーん、デモ版にはむずかしいや。旅行って好き？",
+    "expression": "jitome",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": true,
+    "ask": {
+      "waitingFor": "yesno",
+      "topic": "trip"
+    },
+    "choices": [
+      "うん、好きだよ",
+      "ううん、おうち派"
+    ]
+  },
+  {
+    "id": "steer_11",
+    "intent": "steer",
+    "text": "むずかしいなあ。海と山なら、行くとしたらどっちがいい？",
+    "expression": "surprised",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": true,
+    "ask": {
+      "waitingFor": "free",
+      "topic": "sea_mountain"
+    },
+    "choices": [
+      "海がいい",
+      "山がいい"
+    ]
+  },
+  {
+    "id": "steer_12",
+    "intent": "steer",
+    "text": "えへへ、わかんなかった！辛いものって得意？",
+    "expression": "jitome",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": true,
+    "ask": {
+      "waitingFor": "yesno",
+      "topic": "spicy"
+    },
+    "choices": [
+      "うん、得意！",
+      "ううん、苦手"
+    ]
+  },
+  {
+    "id": "steer_13",
+    "intent": "steer",
+    "text": "ちょっとピンとこなかったな。アニメや映画はよく観る？",
+    "expression": "surprised",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": true,
+    "ask": {
+      "waitingFor": "yesno",
+      "topic": "anime"
+    },
+    "choices": [
+      "うん、よく観る",
+      "ううん、たまに"
+    ]
+  },
+  {
+    "id": "steer_14",
+    "intent": "steer",
+    "text": "うーん、パス！雨の日の音って、けっこう好き？",
+    "expression": "jitome",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": true,
+    "ask": {
+      "waitingFor": "yesno",
+      "topic": "rain"
+    },
+    "choices": [
+      "うん、好き",
+      "ううん、晴れがいい"
+    ]
+  },
+  {
+    "id": "steer_15",
+    "intent": "steer",
+    "text": "むずかしい話だね〜。本やマンガはよく読むほう？",
+    "expression": "surprised",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": true,
+    "ask": {
+      "waitingFor": "yesno",
+      "topic": "book"
+    },
+    "choices": [
+      "うん、よく読む",
+      "ううん、あんまり"
+    ]
+  },
+  {
+    "id": "steer_16",
+    "intent": "steer",
+    "text": "ちょっと分からなかった！休日はゆっくり寝たい派？",
+    "expression": "jitome",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": true,
+    "ask": {
+      "waitingFor": "yesno",
+      "topic": "sleep_in"
+    },
+    "choices": [
+      "うん、寝たい",
+      "ううん、早起き派"
+    ]
+  },
+  {
+    "id": "steer_17",
+    "intent": "steer",
+    "text": "そこはむずかしいや！ねえ、プリンって固めとトロトロどっち派？",
+    "expression": "surprised",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": true,
+    "ask": {
+      "waitingFor": "free",
+      "topic": "pudding"
+    },
+    "choices": [
+      "固めが好き",
+      "トロトロが好き"
+    ]
+  },
+  {
+    "id": "steer_18",
+    "intent": "steer",
+    "text": "えへへ、とぼけよっと。料理ってするほう？",
+    "expression": "jitome",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": true,
+    "ask": {
+      "waitingFor": "yesno",
+      "topic": "cook"
+    },
+    "choices": [
+      "うん、よくする",
+      "ううん、あんまり"
+    ]
+  },
+  {
+    "id": "steer_19",
+    "intent": "steer",
+    "text": "うーん、わからなかったな。カフェでのんびりするの好き？",
+    "expression": "surprised",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": true,
+    "ask": {
+      "waitingFor": "yesno",
+      "topic": "cafe"
+    },
+    "choices": [
+      "うん、好きだよ",
+      "ううん、おうち派"
+    ]
+  },
+  {
+    "id": "steer_20",
+    "intent": "steer",
+    "text": "むずかしいね！天気のいい日にお散歩するのって好き？",
+    "expression": "jitome",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": true,
+    "ask": {
+      "waitingFor": "yesno",
+      "topic": "walk"
+    },
+    "choices": [
+      "うん、好きだよ",
+      "ううん、インドア派"
+    ]
+  },
+  {
+    "id": "steer_21",
+    "intent": "steer",
+    "text": "ちょっと分からなかった！写真撮るのって好き？",
+    "expression": "surprised",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": true,
+    "ask": {
+      "waitingFor": "yesno",
+      "topic": "photo"
+    },
+    "choices": [
+      "うん、好きだよ",
+      "ううん、あまり"
+    ]
+  },
+  {
+    "id": "steer_22",
+    "intent": "steer",
+    "text": "えへへ、別の話にしよ！朝はごはん派？パン派？",
+    "expression": "jitome",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": true,
+    "ask": {
+      "waitingFor": "free",
+      "topic": "rice_bread"
+    },
+    "choices": [
+      "ごはん派",
+      "パン派"
+    ]
+  },
+  {
+    "id": "steer_23",
+    "intent": "steer",
+    "text": "むずかしい話だ…。夜空の星を見るのって好き？",
+    "expression": "surprised",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": true,
+    "ask": {
+      "waitingFor": "yesno",
+      "topic": "star"
+    },
+    "choices": [
+      "うん、好きだよ",
+      "ううん、最近見てない"
+    ]
+  },
+  {
+    "id": "steer_24",
+    "intent": "steer",
+    "text": "うーん、わかんないや！温泉って行ってみたい？",
+    "expression": "jitome",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": true,
+    "ask": {
+      "waitingFor": "yesno",
+      "topic": "hot_spring"
+    },
+    "choices": [
+      "うん、行きたい！",
+      "ううん、おうち風呂派"
+    ]
+  },
+  {
+    "id": "steer_25",
+    "intent": "steer",
+    "text": "ちょっとむずかしいね。寒い日に食べるアイスってアリ？",
+    "expression": "surprised",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": true,
+    "ask": {
+      "waitingFor": "yesno",
+      "topic": "ice_cream"
+    },
+    "choices": [
+      "うん、アリ！",
+      "ううん、ナシ"
+    ]
+  },
+  {
+    "id": "steer_26",
+    "intent": "steer",
+    "text": "そこは分からないや〜。お寿司のネタ、好きなのある？",
+    "expression": "jitome",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": true,
+    "ask": {
+      "waitingFor": "free",
+      "topic": "sushi"
+    },
+    "choices": [
+      "サーモンが好き",
+      "マグロが好き"
+    ]
+  },
+  {
+    "id": "steer_27",
+    "intent": "steer",
+    "text": "えへへ、パス！カラオケって好き？",
+    "expression": "surprised",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": true,
+    "ask": {
+      "waitingFor": "yesno",
+      "topic": "karaoke"
+    },
+    "choices": [
+      "うん、大好き！",
+      "ううん、苦手かな"
+    ]
+  },
+  {
+    "id": "steer_28",
+    "intent": "steer",
+    "text": "むずかしいね〜。びっくりする話とほのぼのした話、どっちが好き？",
+    "expression": "jitome",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": true,
+    "ask": {
+      "waitingFor": "free",
+      "topic": "mystery"
+    },
+    "choices": [
+      "ほのぼのが好き",
+      "びっくり系が好き"
+    ]
+  },
+  {
+    "id": "steer_29",
+    "intent": "steer",
+    "text": "ちょっと分からなかったな。お昼寝ってしちゃうほう？",
+    "expression": "surprised",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": true,
+    "ask": {
+      "waitingFor": "yesno",
+      "topic": "nap"
+    },
+    "choices": [
+      "うん、しちゃう",
+      "ううん、しない"
+    ]
+  },
+  {
+    "id": "steer_30",
+    "intent": "steer",
+    "text": "うーん、むずかしい！チョコは甘いのとビターどっちが好き？",
+    "expression": "jitome",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": true,
+    "ask": {
+      "waitingFor": "free",
+      "topic": "choco"
+    },
+    "choices": [
+      "甘いのが好き",
+      "ビターが好き"
+    ]
+  },
+  {
+    "id": "steer_31",
+    "intent": "steer",
+    "text": "えへへ、わからなかった！今ってPCから見てる？スマホから？",
+    "expression": "surprised",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": true,
+    "ask": {
+      "waitingFor": "free",
+      "topic": "pc_phone"
+    },
+    "choices": [
+      "スマホから",
+      "PCから"
+    ]
+  },
+  {
+    "id": "steer_32",
+    "intent": "steer",
+    "text": "ちょっとむずかしい話だったな。もうひとりのミナツーも見てみた？",
+    "expression": "jitome",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": true,
+    "ask": {
+      "waitingFor": "yesno",
+      "topic": "avatar_swap"
+    },
+    "choices": [
+      "うん、見たよ！",
+      "ううん、まだ"
+    ]
+  },
+  {
+    "id": "yesno_yes_cat_01",
+    "intent": "yesno_yes_cat",
+    "text": "やっぱり！猫って見てるだけで癒やされるよね。",
+    "expression": "smile_close",
+    "pose": null,
+    "gesture": "bounce",
+    "voice": true
+  },
+  {
+    "id": "yesno_yes_cat_02",
+    "intent": "yesno_yes_cat",
+    "text": "わあ、猫仲間だ！モフモフ最高だよね。",
+    "expression": "smile_close",
+    "pose": null,
+    "gesture": "bounce",
+    "voice": true
+  },
+  {
+    "id": "yesno_yes_cat_03",
+    "intent": "yesno_yes_cat",
+    "text": "いいよね猫！わたしも猫耳つけてるし親近感あるな。",
+    "expression": "smile_close",
+    "pose": null,
+    "gesture": "bounce",
+    "voice": true
+  },
+  {
+    "id": "yesno_no_cat_01",
+    "intent": "yesno_no_cat",
+    "text": "犬派だったりするのかな？どっちもかわいいよね。",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true
+  },
+  {
+    "id": "yesno_no_cat_02",
+    "intent": "yesno_no_cat",
+    "text": "なるほど〜！じゃあ別の動物が好きなのかな？",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true
+  },
+  {
+    "id": "yesno_no_cat_03",
+    "intent": "yesno_no_cat",
+    "text": "そっか、ちょっと距離あるほうが安心するよね。",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true
+  },
+  {
+    "id": "yesno_yes_rest_01",
+    "intent": "yesno_yes_rest",
+    "text": "うんうん、それが一番！ゆっくり休んでね。",
+    "expression": "smile_close",
+    "pose": null,
+    "gesture": "bounce",
+    "voice": true
+  },
+  {
+    "id": "yesno_yes_rest_02",
+    "intent": "yesno_yes_rest",
+    "text": "よかった！今日は自分にたっぷりご褒美あげてね。",
+    "expression": "smile_close",
+    "pose": null,
+    "gesture": "bounce",
+    "voice": true
+  },
+  {
+    "id": "yesno_yes_rest_03",
+    "intent": "yesno_yes_rest",
+    "text": "賛成！しっかり休むのも大事な仕事だよ。",
+    "expression": "smile_close",
+    "pose": null,
+    "gesture": "bounce",
+    "voice": true
+  },
+  {
+    "id": "yesno_no_rest_01",
+    "intent": "yesno_no_rest",
+    "text": "無理はしすぎないでね？区切りがついたらちゃんと休んでね。",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true
+  },
+  {
+    "id": "yesno_no_rest_02",
+    "intent": "yesno_no_rest",
+    "text": "がんばり屋さんなんだね！応援してるよ。",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true
+  },
+  {
+    "id": "yesno_no_rest_03",
+    "intent": "yesno_no_rest",
+    "text": "そっか、応援だけ飛ばしとくね！ほどほどにね。",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true
+  },
+  {
+    "id": "yesno_yes_sweet_01",
+    "intent": "yesno_yes_sweet",
+    "text": "やった、甘いもの仲間だ！疲れも飛んでいくよね。",
+    "expression": "smile_close",
+    "pose": null,
+    "gesture": "bounce",
+    "voice": true
+  },
+  {
+    "id": "yesno_yes_sweet_02",
+    "intent": "yesno_yes_sweet",
+    "text": "いいよね〜！ケーキとかプリンとか聞くだけで幸せ。",
+    "expression": "smile_close",
+    "pose": null,
+    "gesture": "bounce",
+    "voice": true
+  },
+  {
+    "id": "yesno_yes_sweet_03",
+    "intent": "yesno_yes_sweet",
+    "text": "わかる！甘いものって心のエネルギーだよね。",
+    "expression": "smile_close",
+    "pose": null,
+    "gesture": "bounce",
+    "voice": true
+  },
+  {
+    "id": "yesno_no_sweet_01",
+    "intent": "yesno_no_sweet",
+    "text": "なるほど、すっきりした味のほうが好きなんだね！",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true
+  },
+  {
+    "id": "yesno_no_sweet_02",
+    "intent": "yesno_no_sweet",
+    "text": "大人な味覚だ〜！しょっぱい系のおやつ派かな？",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true
+  },
+  {
+    "id": "yesno_no_sweet_03",
+    "intent": "yesno_no_sweet",
+    "text": "そっか、じゃあ甘さ控えめなほうが安心だね。",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true
+  },
+  {
+    "id": "yesno_yes_food_good_01",
+    "intent": "yesno_yes_food_good",
+    "text": "よかったー！おいしいごはんは正義だよね。",
+    "expression": "smile_close",
+    "pose": null,
+    "gesture": "bounce",
+    "voice": true
+  },
+  {
+    "id": "yesno_yes_food_good_02",
+    "intent": "yesno_yes_food_good",
+    "text": "やったね！話聞いてるだけで幸せになっちゃった。",
+    "expression": "smile_close",
+    "pose": null,
+    "gesture": "bounce",
+    "voice": true
+  },
+  {
+    "id": "yesno_yes_food_good_03",
+    "intent": "yesno_yes_food_good",
+    "text": "大正解だったね！また食べたくなっちゃうやつだ。",
+    "expression": "smile_close",
+    "pose": null,
+    "gesture": "bounce",
+    "voice": true
+  },
+  {
+    "id": "yesno_no_food_good_01",
+    "intent": "yesno_no_food_good",
+    "text": "あらら、次はもっといい当たりが引けますように！",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true
+  },
+  {
+    "id": "yesno_no_food_good_02",
+    "intent": "yesno_no_food_good",
+    "text": "まあそういう日もあるよね。次のお楽しみにしよ！",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true
+  },
+  {
+    "id": "yesno_no_food_good_03",
+    "intent": "yesno_no_food_good",
+    "text": "そっか〜、じゃあおやつで挽回しよっか！",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true
+  },
+  {
+    "id": "yesno_yes_drink_good_01",
+    "intent": "yesno_yes_drink_good",
+    "text": "よかった！飲み物でほっとする瞬間っていいよね。",
+    "expression": "smile_close",
+    "pose": null,
+    "gesture": "bounce",
+    "voice": true
+  },
+  {
+    "id": "yesno_yes_drink_good_02",
+    "intent": "yesno_yes_drink_good",
+    "text": "うんうん、いい休憩タイムになったね。",
+    "expression": "smile_close",
+    "pose": null,
+    "gesture": "bounce",
+    "voice": true
+  },
+  {
+    "id": "yesno_yes_drink_good_03",
+    "intent": "yesno_yes_drink_good",
+    "text": "なにより！気持ちも少し軽くなるよね。",
+    "expression": "smile_close",
+    "pose": null,
+    "gesture": "bounce",
+    "voice": true
+  },
+  {
+    "id": "yesno_no_drink_good_01",
+    "intent": "yesno_no_drink_good",
+    "text": "そっか〜、もうちょっとゆっくり休めるといいね。",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true
+  },
+  {
+    "id": "yesno_no_drink_good_02",
+    "intent": "yesno_no_drink_good",
+    "text": "あらら、まだ本調子じゃないかな？無理しないでね。",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true
+  },
+  {
+    "id": "yesno_no_drink_good_03",
+    "intent": "yesno_no_drink_good",
+    "text": "なるほどね、次はもっとお気に入りの一杯にしよう！",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true
+  },
+  {
+    "id": "yesno_yes_watch_good_01",
+    "intent": "yesno_yes_watch_good",
+    "text": "おおー！当たり作品だったんだね、よかった！",
+    "expression": "smile_close",
+    "pose": null,
+    "gesture": "bounce",
+    "voice": true
+  },
+  {
+    "id": "yesno_yes_watch_good_02",
+    "intent": "yesno_yes_watch_good",
+    "text": "いいなあ、いいもの観たあとの満足感って最高だよね。",
+    "expression": "smile_close",
+    "pose": null,
+    "gesture": "bounce",
+    "voice": true
+  },
+  {
+    "id": "yesno_yes_watch_good_03",
+    "intent": "yesno_yes_watch_good",
+    "text": "それは大収穫だ！いい時間になったね。",
+    "expression": "smile_close",
+    "pose": null,
+    "gesture": "bounce",
+    "voice": true
+  },
+  {
+    "id": "yesno_no_watch_good_01",
+    "intent": "yesno_no_watch_good",
+    "text": "あらら、ちょっと好みに合わなかったかな？",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true
+  },
+  {
+    "id": "yesno_no_watch_good_02",
+    "intent": "yesno_no_watch_good",
+    "text": "そういうときもあるよね〜。次のに期待しよ！",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true
+  },
+  {
+    "id": "yesno_no_watch_good_03",
+    "intent": "yesno_no_watch_good",
+    "text": "なるほどね、素直な感想でいいと思うよ。",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true
+  },
+  {
+    "id": "yesno_yes_outing_good_01",
+    "intent": "yesno_yes_outing_good",
+    "text": "よかったね！楽しい思い出ができて何よりだよ。",
+    "expression": "smile_close",
+    "pose": null,
+    "gesture": "bounce",
+    "voice": true
+  },
+  {
+    "id": "yesno_yes_outing_good_02",
+    "intent": "yesno_yes_outing_good",
+    "text": "わーい！充実したお出かけだったんだね。",
+    "expression": "smile_close",
+    "pose": null,
+    "gesture": "bounce",
+    "voice": true
+  },
+  {
+    "id": "yesno_yes_outing_good_03",
+    "intent": "yesno_yes_outing_good",
+    "text": "いいなあ！その楽しさ、こっちにも伝わってきたよ。",
+    "expression": "smile_close",
+    "pose": null,
+    "gesture": "bounce",
+    "voice": true
+  },
+  {
+    "id": "yesno_no_outing_good_01",
+    "intent": "yesno_no_outing_good",
+    "text": "移動とか人混みって意外と体力使うよね。おつかれさま！",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true
+  },
+  {
+    "id": "yesno_no_outing_good_02",
+    "intent": "yesno_no_outing_good",
+    "text": "そっか、今日はおうちで足を伸ばして休んでね。",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true
+  },
+  {
+    "id": "yesno_no_outing_good_03",
+    "intent": "yesno_no_outing_good",
+    "text": "おつかれさま！帰ってきてほっと一息つこっか。",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true
+  },
+  {
+    "id": "yesno_yes_buy_good_01",
+    "intent": "yesno_yes_buy_good",
+    "text": "やったね！いい買い物ができた日ってテンション上がるよね。",
+    "expression": "smile_close",
+    "pose": null,
+    "gesture": "bounce",
+    "voice": true
+  },
+  {
+    "id": "yesno_yes_buy_good_02",
+    "intent": "yesno_yes_buy_good",
+    "text": "おめでとう！さっそく使うのが楽しみだね。",
+    "expression": "smile_close",
+    "pose": null,
+    "gesture": "bounce",
+    "voice": true
+  },
+  {
+    "id": "yesno_yes_buy_good_03",
+    "intent": "yesno_yes_buy_good",
+    "text": "ナイスショッピング！お気に入りになるといいな。",
+    "expression": "smile_close",
+    "pose": null,
+    "gesture": "bounce",
+    "voice": true
+  },
+  {
+    "id": "yesno_no_buy_good_01",
+    "intent": "yesno_no_buy_good",
+    "text": "えへへ、そういう勢いもたまには楽しいよね！",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true
+  },
+  {
+    "id": "yesno_no_buy_good_02",
+    "intent": "yesno_no_buy_good",
+    "text": "わかる〜、お店で見るとつい欲しくなっちゃうんだよね。",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true
+  },
+  {
+    "id": "yesno_no_buy_good_03",
+    "intent": "yesno_no_buy_good",
+    "text": "まあまあ、気に入れば結果オーライだよ！",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true
+  },
+  {
+    "id": "yesno_yes_01",
+    "intent": "yesno_yes",
+    "text": "やったー！意見が合ったね。",
+    "expression": "smile_close",
+    "pose": null,
+    "gesture": "bounce",
+    "voice": true
+  },
+  {
+    "id": "yesno_yes_02",
+    "intent": "yesno_yes",
+    "text": "うんうん、そうだよね！わかるなあ。",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true
+  },
+  {
+    "id": "yesno_yes_03",
+    "intent": "yesno_yes",
+    "text": "いいよね！ちょっと気が合うかも。",
+    "expression": "wink",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true
+  },
+  {
+    "id": "yesno_yes_04",
+    "intent": "yesno_yes",
+    "text": "おお、やっぱり！うれしいな。",
+    "expression": "smile_close",
+    "pose": null,
+    "gesture": "bounce",
+    "voice": true
+  },
+  {
+    "id": "yesno_yes_05",
+    "intent": "yesno_yes",
+    "text": "ふふ、そう答えてくれると思ってた！",
+    "expression": "wink",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": true
+  },
+  {
+    "id": "yesno_no_01",
+    "intent": "yesno_no",
+    "text": "なるほど〜！そういう考え方もあるよね。",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true
+  },
+  {
+    "id": "yesno_no_02",
+    "intent": "yesno_no",
+    "text": "そっかそっか、教えてくれてありがとう！",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": true
+  },
+  {
+    "id": "yesno_no_03",
+    "intent": "yesno_no",
+    "text": "へえ、そうなんだね！ちょっと意外でおもしろい。",
+    "expression": "surprised",
+    "pose": null,
+    "gesture": "tilt",
+    "voice": true
+  },
+  {
+    "id": "yesno_no_04",
+    "intent": "yesno_no",
+    "text": "わかったよ！好みが知れてうれしいな。",
+    "expression": "smile",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true
+  },
+  {
+    "id": "yesno_no_05",
+    "intent": "yesno_no",
+    "text": "ふむふむ、じゃあ別の好みのほうなんだね！",
+    "expression": "wink",
+    "pose": null,
+    "gesture": "nod",
+    "voice": true
+  }
+]

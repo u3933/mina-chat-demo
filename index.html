@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>ミナチャット デモ版 — Live2D風アバター会話デモ</title>
+  <meta name="description" content="OpenLive2D-Lite アバターと表情・ポーズ・口パク連動の会話をブラウザだけで体験できるデモサイト">
+  <meta name="theme-color" content="#f5f2ec">
+  <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="./assets/icons/icon-192.png">
+  <link rel="stylesheet" href="./css/demo.css">
+</head>
+<body>
+  <div class="demo-shell">
+    <!-- Top Header -->
+    <header class="demo-header">
+      <div class="header-brand">
+        <h1 class="demo-title">ミナチャット</h1>
+        <span class="demo-badge">DEMO</span>
+      </div>
+      <div class="avatar-switcher" role="tablist" aria-label="アバター切替">
+        <button type="button" id="btnAvatarMina" class="active" role="tab" aria-selected="true">ミナ（標準）</button>
+        <button type="button" id="btnAvatarMina2" role="tab" aria-selected="false">ミナツー</button>
+      </div>
+    </header>
+
+    <!-- Required Demo Notice (§1) -->
+    <div class="demo-notice" role="note">
+      <span><strong>デモ版：</strong>決まった返事から選んでいます。配布版ではLLMにつなげます</span>
+      <span>音声：Irodori-TTSで生成した合成音声</span>
+    </div>
+
+    <!-- Main Workspace -->
+    <main class="workspace">
+      <!-- Visual Stage -->
+      <section class="stage-card" id="stageCard" aria-label="アバターステージ">
+        <img class="stage-bg" src="./assets/backgrounds/background.jpg" alt="背景">
+        <div class="stage-vignette"></div>
+        <canvas class="stage-canvas" id="avatarCanvas"></canvas>
+        <img class="stage-still" id="avatarStill" src="./assets/avatars/mina_still_cyber.png" alt="ミナ（静止画）">
+
+        <div class="stage-overlay">
+          <div class="stage-row">
+            <span class="float-pill" id="statusPill">
+              <span class="status-dot"></span>
+              <span id="statusText">Ready</span>
+            </span>
+            <button type="button" class="float-pill dark" id="btnVoiceToggle" aria-pressed="false" title="事前生成したミナの声をON/OFF">
+              🔇 声を出す
+            </button>
+          </div>
+          <div class="stage-row stage-row-bottom">
+            <span class="float-pill dark hint-pill">✨ 頭をなでても反応するよ</span>
+            <div class="view-switcher" id="viewSwitcher" role="group" aria-label="アバター表示ビュー">
+              <button type="button" data-view="face" aria-pressed="false">顔</button>
+              <button type="button" data-view="bust" class="active" aria-pressed="true">バスト</button>
+              <button type="button" data-view="upper" aria-pressed="false">上半身</button>
+              <button type="button" data-view="full" aria-pressed="false">全身</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Chat Area -->
+      <section class="chat-column" aria-label="会話エリア">
+        <div class="message-list" id="messageList" role="log" aria-live="polite"></div>
+
+        <!-- Quick Choice Buttons (§8) -->
+        <div class="choices-bar" id="choicesBar" aria-label="返事の候補"></div>
+
+        <!-- Input Form (200 chars max, no external network send) -->
+        <form class="composer-bar" id="composerForm">
+          <div class="composer-input-wrap">
+            <input
+              type="text"
+              class="composer-input"
+              id="composerInput"
+              maxlength="200"
+              placeholder="ミナに話しかけてみて..."
+              autocomplete="off"
+              enterkeyhint="send"
+            >
+          </div>
+          <button type="submit" class="send-btn" id="btnSend">送信</button>
+        </form>
+      </section>
+    </main>
+
+    <footer class="demo-footer">
+      <span>※入力内容はブラウザの外に送信・保存されません（再読み込みでリセットされます）</span>
+      <span>Powered by OpenLive2D-Lite</span>
+    </footer>
+  </div>
+
+  <!-- OpenLive2D-Lite SDK & Default Avatar (all relative paths for GitHub Pages) -->
+  <script src="./vendor/webgl_2d_renderer.js"></script>
+  <script src="./vendor/avatar_engine.js"></script>
+  <script src="./assets/avatars/mina/bundle.js"></script>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
