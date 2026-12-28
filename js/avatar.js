@@ -11,14 +11,14 @@
 export const AVATAR_CATALOG = {
   mina: {
     id: 'mina',
-    label: 'ミナ（標準）',
+    label: 'ミナ',
     bundleUrl: './assets/avatars/mina/bundle.js',
     bundleKey: 'mina',
     camera: 'bust',
   },
   mina2: {
     id: 'mina2',
-    label: 'ミナツー（mina2）',
+    label: 'ミナツー',
     bundleUrl: './assets/avatars/mina2/bundle.js',
     bundleKey: 'mira_sotai',
     camera: 'bust',
@@ -38,7 +38,7 @@ export class DemoAvatarController {
     this.onHeadpat = typeof options.onHeadpat === 'function' ? options.onHeadpat : () => {};
 
     this.stage = null;
-    this.avatarKey = 'mina';
+    this.avatarKey = null;
     this.actorId = 'mina';
     this.mode = 'loading'; // 'live' | 'still' | 'loading'
     this.currentView = 'bust'; // 'face' | 'bust' | 'upper' | 'full'
@@ -184,14 +184,35 @@ export class DemoAvatarController {
     this.stillImg.style.transform = `translateY(${yOff[view] || '0%'}) scale(${scales[view] || 1})`;
   }
 
+  async ensureBundle(key) {
+    const info = AVATAR_CATALOG[key];
+    if (!info) throw new Error(`不明なアバター: ${key}`);
+    if (!globalThis.OPEN_LIVE2D_BUNDLES?.[info.bundleKey]) {
+      await this._loadScriptOnce(info.bundleUrl);
+    }
+    const bundle = globalThis.OPEN_LIVE2D_BUNDLES?.[info.bundleKey];
+    if (!bundle) {
+      throw new Error(`アバターデータ "${info.bundleKey}" が見つかりません`);
+    }
+    return bundle;
+  }
+
   _loadScriptOnce(url) {
     return new Promise((resolve, reject) => {
       const existing = document.querySelector(`script[data-demo-bundle="${url}"]`);
-      if (existing) return resolve();
+      if (existing) {
+        if (existing.dataset.loaded === 'true') return resolve();
+        existing.addEventListener('load', () => resolve(), { once: true });
+        existing.addEventListener('error', () => reject(new Error(`スクリプト読込失敗: ${url}`)), { once: true });
+        return;
+      }
       const s = document.createElement('script');
       s.src = url;
       s.dataset.demoBundle = url;
-      s.onload = () => resolve();
+      s.onload = () => {
+        s.dataset.loaded = 'true';
+        resolve();
+      };
       s.onerror = () => reject(new Error(`スクリプト読込失敗: ${url}`));
       document.head.appendChild(s);
     });

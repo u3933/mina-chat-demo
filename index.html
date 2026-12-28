@@ -18,8 +18,8 @@
         <h1 class="demo-title">ミナチャット</h1>
         <span class="demo-badge">DEMO</span>
       </div>
-      <div class="avatar-switcher" role="tablist" aria-label="アバター切替">
-        <button type="button" id="btnAvatarMina" class="active" role="tab" aria-selected="true">ミナ（標準）</button>
+      <div class="avatar-switcher" id="avatarSwitcher" role="tablist" aria-label="アバター切替" hidden>
+        <button type="button" id="btnAvatarMina" role="tab" aria-selected="false">ミナ</button>
         <button type="button" id="btnAvatarMina2" role="tab" aria-selected="false">ミナツー</button>
       </div>
     </header>
@@ -30,8 +30,23 @@
       <span>音声：Irodori-TTSで生成した合成音声</span>
     </div>
 
+    <!-- Initial Avatar Selection Screen -->
+    <section class="picker-screen" id="avatarPickerScreen" aria-labelledby="pickerHeading">
+      <div class="picker-inner">
+        <h2 class="picker-heading" id="pickerHeading">どちらと話しますか？</h2>
+        <div class="picker-grid" id="pickerGrid" role="group" aria-label="アバターを選ぶ"></div>
+        <div class="picker-notice">
+          <p class="picker-notice-text">どちらのキャラクターが選ばれたかを、匿名で集計しています。会話の内容は送信しません。</p>
+          <details class="picker-notice-details">
+            <summary>詳しく</summary>
+            <p>アクセス数とキャラクターの選択回数の集計に、GoatCounter を利用しています。Cookie は使用しません。閲覧ページ、参照元、ブラウザの種類、画面サイズ、おおよその地域が集計されます。</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
     <!-- Main Workspace -->
-    <main class="workspace">
+    <main class="workspace" id="workspace" hidden>
       <!-- Visual Stage -->
       <section class="stage-card" id="stageCard" aria-label="アバターステージ">
         <img class="stage-bg" src="./assets/backgrounds/background.jpg" alt="背景">
@@ -92,10 +107,11 @@
     </footer>
   </div>
 
-  <!-- OpenLive2D-Lite SDK & Default Avatar (all relative paths for GitHub Pages) -->
+  <!-- OpenLive2D-Lite SDK (all relative paths for GitHub Pages) -->
   <script src="./vendor/webgl_2d_renderer.js"></script>
   <script src="./vendor/avatar_engine.js"></script>
-  <script src="./assets/avatars/mina/bundle.js"></script>
   <script type="module" src="./js/app.js"></script>
+  <script data-goatcounter="https://u3933.goatcounter.com/count"
+          async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

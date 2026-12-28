@@ -12,7 +12,8 @@ import {
   getHeadpatReply,
   DEFAULT_CHOICES,
 } from './dialogue.js';
-import { DemoAvatarController } from './avatar.js';
+import { DemoAvatarController, AVATAR_CATALOG } from './avatar.js';
+import { countAvatar } from './analytics.js';
 
 const EXPRESSION_LABELS = {
   neutral: '通常',
@@ -33,8 +34,12 @@ class MinaDemoApp {
   constructor() {
     const $ = (id) => document.getElementById(id);
     this.dom = {
+      avatarSwitcher: $('avatarSwitcher'),
       btnAvatarMina: $('btnAvatarMina'),
       btnAvatarMina2: $('btnAvatarMina2'),
+      avatarPickerScreen: $('avatarPickerScreen'),
+      pickerGrid: $('pickerGrid'),
+      workspace: $('workspace'),
       stageCard: $('stageCard'),
       avatarCanvas: $('avatarCanvas'),
       avatarStill: $('avatarStill'),
@@ -50,6 +55,9 @@ class MinaDemoApp {
     this.state = createInitialState();
     this.intents = [];
     this.replies = [];
+    this._dataReadyPromise = null;
+    this._initialSelected = false;
+    this._previewStages = [];
     this._turnSeq = 0;
     this._waitTimer = null;
     this._thinkingRow = null;
@@ -66,15 +74,130 @@ class MinaDemoApp {
   async init() {
     this._bindEvents();
 
-    // JSONデータと標準アバターを並列ロード（すべて相対パス）
-    const [intents, replies] = await Promise.all([
+    // JSONデータは裏で先読みしつつ、先に最初の選択画面を表示する（ここでは集計イベントを送らない）
+    this._dataReadyPromise = Promise.all([
       this._fetchJson('./data/intents.json'),
       this._fetchJson('./data/replies.json'),
-      this.avatar.loadAvatar('mina'),
-    ]);
+    ]).then(([intents, replies]) => {
+      this.intents = Array.isArray(intents) ? intents : [];
+      this.replies = Array.isArray(replies) ? replies : [];
+    });
 
-    this.intents = Array.isArray(intents) ? intents : [];
-    this.replies = Array.isArray(replies) ? replies : [];
+    this._renderPickerScreen();
+  }
+
+  _renderPickerScreen() {
+    const grid = this.dom.pickerGrid;
+    if (!grid) return;
+    grid.replaceChildren();
+
+    // ページを開くたびに左右の並びをランダムにする（位置による偏りを減らす）
+    const order = Math.random() < 0.5 ? ['mina', 'mina2'] : ['mina2', 'mina'];
+
+    for (const key of order) {
+      const info = AVATAR_CATALOG[key];
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'picker-card';
+      btn.dataset.avatar = key;
+      btn.setAttribute('aria-label', `${info.label}と話す`);
+
+      const preview = document.createElement('div');
+      preview.className = 'picker-preview';
+
+      const bg = document.createElement('img');
+      bg.className = 'picker-preview-bg';
+      bg.src = './assets/backgrounds/background.jpg';
+      bg.alt = '';
+      bg.setAttribute('aria-hidden', 'true');
+
+      const canvas = document.createElement('canvas');
+      canvas.className = 'picker-preview-canvas';
+      canvas.setAttribute('aria-hidden', 'true');
+
+      preview.appendChild(bg);
+      preview.appendChild(canvas);
+
+      const nameEl = document.createElement('span');
+      nameEl.className = 'picker-name';
+      nameEl.textContent = info.label;
+
+      btn.appendChild(preview);
+      btn.appendChild(nameEl);
+
+      btn.addEventListener('click', () => {
+        this._selectInitialAvatar(key);
+      });
+
+      grid.appendChild(btn);
+      this._mountPickerPreview(key, canvas);
+    }
+  }
+
+  async _mountPickerPreview(key, canvas) {
+    try {
+      const AvatarStageCtor = globalThis.AvatarStage;
+      if (typeof AvatarStageCtor !== 'function') return;
+      const bundle = await this.avatar.ensureBundle(key);
+      if (this._initialSelected) return;
+
+      const previewStage = new AvatarStageCtor(canvas, {
+        avatar: { data: bundle },
+        camera: 'bust',
+        background: 'transparent',
+        useWebGL: true,
+        maxDpr: Math.min(globalThis.devicePixelRatio || 1.5, 2),
+        autoResize: true,
+        autoStart: true,
+        idle: true,
+        autoBlink: true,
+        physics: true,
+        autoAizuchi: false,
+        pointerGaze: false,
+        pointerHeadpat: false,
+      });
+
+      this._previewStages.push(previewStage);
+      await previewStage.ready();
+      if (this._initialSelected) {
+        try { previewStage.destroy(); } catch { /* ignore */ }
+        return;
+      }
+      const actorId = (Array.isArray(previewStage.actorOrder) && previewStage.actorOrder[0]) || bundle.id || 'all';
+      previewStage.setExpression?.(actorId, 'smile');
+      previewStage.setArmAccessorySway?.(actorId, { upper: true, lower: true, lowerBack: false });
+    } catch {
+      // プレビュー描画に失敗してもボタン選択と会話開始は継続できる
+    }
+  }
+
+  _destroyPickerPreviews() {
+    for (const st of this._previewStages) {
+      try { st.destroy(); } catch { /* ignore */ }
+    }
+    this._previewStages = [];
+  }
+
+  async _selectInitialAvatar(key) {
+    if (this._initialSelected || !AVATAR_CATALOG[key]) return;
+    this._initialSelected = true;
+
+    // 最初の選択イベントを非同期送信（失敗しても画面遷移を待たせない）
+    countAvatar('first', key);
+
+    this._destroyPickerPreviews();
+
+    if (this.dom.avatarPickerScreen) this.dom.avatarPickerScreen.hidden = true;
+    if (this.dom.workspace) this.dom.workspace.hidden = false;
+    if (this.dom.avatarSwitcher) this.dom.avatarSwitcher.hidden = false;
+    this._updateAvatarSwitcherUI(key);
+
+    this.dom.statusText.textContent = '読込中...';
+
+    await Promise.all([
+      this._dataReadyPromise,
+      this.avatar.loadAvatar(key),
+    ]);
 
     // 最初の挨拶を表示（§8）＆初回挨拶音声があれば事前プリロード（§7）
     const welcome = getWelcomeReply(this.state, { replies: this.replies });
@@ -86,6 +209,13 @@ class MinaDemoApp {
     } else {
       this._renderChoices(DEFAULT_CHOICES);
     }
+  }
+
+  _updateAvatarSwitcherUI(key) {
+    this.dom.btnAvatarMina.classList.toggle('active', key === 'mina');
+    this.dom.btnAvatarMina2.classList.toggle('active', key === 'mina2');
+    this.dom.btnAvatarMina.setAttribute('aria-selected', String(key === 'mina'));
+    this.dom.btnAvatarMina2.setAttribute('aria-selected', String(key === 'mina2'));
   }
 
   async _fetchJson(url) {
@@ -127,11 +257,12 @@ class MinaDemoApp {
   }
 
   async _switchAvatar(key) {
+    if (!this._initialSelected || !AVATAR_CATALOG[key]) return;
     if (this.avatar.avatarKey === key) return;
-    this.dom.btnAvatarMina.classList.toggle('active', key === 'mina');
-    this.dom.btnAvatarMina2.classList.toggle('active', key === 'mina2');
-    this.dom.btnAvatarMina.setAttribute('aria-selected', String(key === 'mina'));
-    this.dom.btnAvatarMina2.setAttribute('aria-selected', String(key === 'mina2'));
+
+    // 会話中のユーザー操作による切り替えのみ送信
+    countAvatar('switch', key);
+    this._updateAvatarSwitcherUI(key);
 
     this.dom.statusText.textContent = '切替中...';
     await this.avatar.loadAvatar(key);
